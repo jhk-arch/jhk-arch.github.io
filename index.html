@@ -1,0 +1,1216 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Hee-Kyung Jeong Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hee-Kyung Jeong (정희경). Art and exhibition spaces, old downtown regeneration, tectonic architecture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+/*
+  CONSTRAINT BRIEF (refactoring-ui · Workflow B)
+  Readers   1) recruiter, 10 seconds: tools, role, what she draws
+            2) German M.Sc. jury: context -> analysis -> drawings -> detail
+  Rank      primary   hero summary bar + 3 Selected Works cards (Role / Tools / System)
+            secondary case-study modal, research archive, capabilities matrix
+            tertiary  competition archive, licences, colophon
+  Actions   one primary: "View works". Secondary: PDF, LinkedIn, Copy email.
+  Tokens    user spec: paper #F8F7F4, ink #1A1A1A, hairline #E0DFDC.
+            Accent: red ramp from generate_palette.py (#cc2a1e / #b71d14), user choice
+            "minimal grid + red point". Secondary text #5E5B55 (6.32:1). check_contrast.py run.
+  Type      12 / 14 / 16 / 20 / 25 / 32 / 48 / 72. Weights 400/500 and 700.
+  Motion    scroll-craft, restrained: hero parallax, award board (signature), drift.
+  Theme     single (printed matter), all colours explicit.
+*/
+:root {
+  color-scheme: light;
+  --paper: #F8F7F4; --white: #FFFFFF; --ink: #1A1A1A; --ink-2: #5E5B55; --line: #E0DFDC; --line-2: #C9C6BF;
+  --red: #cc2a1e; --red-d: #b71d14; --red-l: #fca76e; --org: #f3ad47;
+  --dark: #1A1A1A; --dark-2: #B8B5AE; --dark-line: #34322F;
+
+  --sc-canvas: #F8F7F4; --sc-surface: #FFFFFF; --sc-ink: #1A1A1A; --sc-ink-soft: #5E5B55;
+  --sc-accent: #cc2a1e; --sc-accent-ink: #F8F7F4; --sc-shadow-color: 30 6% 10%;
+
+  --f-head: "Archivo", "IBM Plex Sans KR", system-ui, sans-serif;
+  --f-text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --sc-font-display: var(--f-head); --sc-font-text: var(--f-text); --sc-font-mono: var(--f-mono);
+
+  --t-12: 0.75rem; --t-14: 0.875rem; --t-16: 1rem; --t-20: 1.25rem; --t-25: 1.5625rem; --t-32: 2rem;
+  --t-48: clamp(2.2rem, 1.6rem + 2.4vw, 3rem);
+  --t-72: clamp(2.6rem, 1.4rem + 4.6vw, 4.5rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --bar-h: 69px;
+  --gl: max(16px, env(safe-area-inset-left, 0px));
+  --gr: max(16px, env(safe-area-inset-right, 0px));
+}
+[hidden] { display: none !important; }
+main section[id] { scroll-margin-top: var(--bar-h); }
+html { background: var(--paper); }
+body { background: var(--sc-canvas); color: var(--ink); font-family: var(--f-text); font-size: var(--t-16); line-height: 1.6; letter-spacing: 0; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 70; background: var(--paper); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 0; }
+html[data-lang="en"] [lang="ko"]:not(html), html[data-lang="ko"] .i18n[lang="en"] { display: none !important; }
+html[data-lang="ko"] .i18n[lang="en"] { display: none !important; }
+html[data-lang="en"] .i18n[lang="ko"] { display: none !important; }
+
+.wrap { max-width: 84rem; margin-inline: auto; padding-left: var(--gl); padding-right: var(--gr); }
+@media (min-width: 900px) { .wrap { padding-left: max(40px, env(safe-area-inset-left, 0px)); padding-right: max(40px, env(safe-area-inset-right, 0px)); } }
+.mono { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.04em; }
+.cap { font-family: var(--f-mono); font-size: var(--t-12); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.stripes { display: grid; grid-template-rows: 3px 3px 3px; }
+.stripes i { display: block; }
+.stripes i:nth-child(1) { background: var(--red); }
+.stripes i:nth-child(2) { background: var(--red-d); opacity: 0.55; }
+.stripes i:nth-child(3) { background: var(--org); }
+.btn { display: inline-flex; align-items: center; gap: var(--s-2); text-decoration: none; font-weight: 500; font-size: var(--t-14); padding: 8px 12px; border: 1px solid var(--ink); background: transparent; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn--red { background: var(--red); border-color: var(--red); color: var(--paper); font-weight: 700; }
+.btn--red:hover { background: var(--red-d); border-color: var(--red-d); color: var(--paper); }
+.btn--ghost { border-color: var(--line-2); }
+
+/* ---------- header ---------- */
+.bar { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 60; background: var(--paper); border-bottom: 1px solid var(--line); }
+.bar__in { height: calc(var(--bar-h) - 9px); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-5); }
+.bar__name { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; }
+.bar__name b { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-16); letter-spacing: -0.005em; }
+.bar__name span { font-size: var(--t-12); color: var(--ink-2); }
+.bar nav { display: flex; justify-content: center; gap: var(--s-6); }
+.bar nav a { text-decoration: none; font-weight: 500; font-size: var(--t-14); padding-block: var(--s-2); border-bottom: 2px solid transparent; }
+.bar nav a:hover { border-color: var(--red); }
+.bar__act { display: flex; align-items: center; gap: var(--s-2); }
+.lang { display: inline-flex; border: 1px solid var(--line-2); }
+.lang button { border: 0; background: none; padding: 7px 9px; font-family: var(--f-mono); font-size: var(--t-12); cursor: pointer; color: var(--ink-2); }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (max-width: 1100px) { .bar__act .btn--ghost { display: none; } }
+@media (max-width: 820px) {
+  .bar__in { grid-template-columns: 1fr auto; height: calc(var(--bar-h) - 9px); padding-block: 8px; row-gap: 4px; }
+  .bar nav { grid-column: 1 / -1; justify-content: flex-start; gap: var(--s-5); order: 3; overflow-x: auto; }
+  .bar__act .btn--red span.lbl { display: none; }
+  :root { --bar-h: 104px; }
+}
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: clip; background: var(--paper); }
+.hero__grid { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%; opacity: 0.6; }
+.hero__arcs { position: absolute; right: -6vmin; bottom: -6vmin; width: min(78vh, 46vw); aspect-ratio: 1; z-index: 1; }
+.hero__arcs svg { width: 100%; height: 100%; }
+.hero__in { position: relative; z-index: 2; padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + var(--s-9)); padding-bottom: var(--s-9); }
+.hero__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-5); }
+.hero__who b { font-family: var(--f-head); font-stretch: 125%; font-weight: 800; font-size: var(--t-25); letter-spacing: -0.01em; }
+.hero__who span { color: var(--ink-2); }
+.hero h1 { font-family: var(--f-head); font-weight: 700; font-stretch: 100%; font-size: var(--t-72); line-height: 1.02; letter-spacing: -0.03em; max-width: 15em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero__sub { margin-top: var(--s-5); font-size: var(--t-20); line-height: 1.5; max-width: 38em; color: var(--ink-2); }
+.badges { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-6); }
+.badge { display: inline-flex; align-items: center; gap: var(--s-2); border: 1px solid var(--ink); background: var(--white); padding: 6px 12px; font-size: var(--t-14); font-weight: 500; }
+.badge::before { content: ""; width: 8px; height: 8px; background: var(--red); }
+.summary { margin-top: var(--s-7); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); max-width: 64rem; background: var(--paper); }
+.summary > div { padding: var(--s-3) var(--s-4) var(--s-3) 0; border-right: 1px solid var(--line); }
+.summary > div + div { padding-left: var(--s-4); }
+.summary > div:last-child { border-right: 0; }
+.summary dt { margin-bottom: 4px; }
+.summary dd { font-weight: 500; font-size: var(--t-14); line-height: 1.45; }
+.hero__cta { margin-top: var(--s-6); display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.hero__cta .btn { padding: 12px 18px; font-size: var(--t-16); }
+@media (max-width: 900px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .summary > div:nth-child(2) { border-right: 0; } .summary > div:nth-child(3) { padding-left: 0; } .summary > div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 700px) {
+  .hero__in { padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + var(--s-6)); padding-bottom: var(--s-8); }
+  .hero h1 { font-size: 2.5rem; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; }
+  .filters button { white-space: nowrap; }
+  .hero__arcs { width: 70vw; right: -18vw; bottom: -14vw; opacity: 0.9; }
+  .hero__sub { font-size: var(--t-16); }
+  .badges { margin-top: var(--s-4); }
+  .summary { margin-top: var(--s-5); }
+  .hero__cta { margin-top: var(--s-4); }
+}
+
+/* ---------- section heads ---------- */
+.sec { padding-block: var(--s-10); }
+.sec__head { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: end; gap: var(--s-4); border-bottom: 2px solid var(--ink); padding-bottom: var(--s-4); margin-bottom: var(--s-7); }
+.sec__no { font-family: var(--f-mono); font-size: var(--t-14); color: var(--red-d); padding-bottom: 6px; }
+.sec__head h2 { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-48); line-height: 1; letter-spacing: -0.02em; }
+.sec__head p { color: var(--ink-2); font-size: var(--t-14); max-width: 26em; text-align: right; }
+@media (max-width: 700px) { .sec { padding-block: var(--s-9); } .sec__head { grid-template-columns: 1fr; gap: var(--s-2); } .sec__head p { text-align: left; } }
+
+/* ---------- works ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--ink); width: fit-content; max-width: 100%; margin-bottom: var(--s-6); }
+.filters button { border: 0; border-right: 1px solid var(--ink); background: var(--paper); padding: 9px 14px; font-size: var(--t-14); font-weight: 500; cursor: pointer; }
+.filters button:last-child { border-right: 0; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.filters button:hover:not([aria-pressed="true"]) { background: var(--white); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.card { position: relative; background: var(--white); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.card:hover { border-color: var(--ink); }
+.card__img { aspect-ratio: 4 / 3; background: var(--paper); border-bottom: 1px solid var(--line); overflow: hidden; position: relative; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.slotbox { position: absolute; inset: 12px; border: 1px dashed var(--line-2); display: grid; place-content: center; text-align: center; gap: 6px; padding: var(--s-4); color: var(--ink-2); background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px; }
+.slotbox b { color: var(--ink); font-size: var(--t-14); }
+.card__body { padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); flex: 1; }
+.card__top { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; }
+.card h3 { font-family: var(--f-head); font-stretch: 106%; font-weight: 700; font-size: var(--t-25); line-height: 1.12; letter-spacing: -0.015em; }
+.card h3 small { display: block; font-family: var(--f-text); font-weight: 500; font-size: var(--t-14); color: var(--ink-2); letter-spacing: 0; margin-top: 4px; }
+.meta { display: grid; gap: 6px; padding-block: var(--s-3); border-block: 1px solid var(--line); }
+.meta div { display: grid; grid-template-columns: 4.8rem minmax(0, 1fr); gap: var(--s-2); font-size: var(--t-14); line-height: 1.45; }
+.meta dt { font-family: var(--f-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding-top: 2px; }
+.meta dd { font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 0.75rem; font-weight: 500; border: 1px solid var(--line-2); padding: 1px 7px; background: var(--paper); }
+.card__pr { display: grid; gap: 4px; font-size: var(--t-14); line-height: 1.5; }
+.card__pr p span { font-family: var(--f-mono); font-size: 0.6875rem; color: var(--red-d); margin-right: 6px; letter-spacing: 0.04em; }
+.card__prize { font-size: var(--t-14); font-weight: 700; color: var(--red-d); }
+.card__hit { position: absolute; inset: 0; z-index: 2; border: 0; background: none; cursor: pointer; }
+.card__open { margin-top: auto; font-size: var(--t-14); font-weight: 700; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--s-3); }
+.card__open span:last-child { color: var(--red); }
+.status { font-family: var(--f-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--red); color: var(--red-d); padding: 1px 6px; white-space: nowrap; }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+
+.archive { margin-top: var(--s-9); }
+.archive__head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--s-2); border-bottom: 1px solid var(--ink); padding-bottom: var(--s-3); }
+.archive__head h3 { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-25); }
+.archive__head p { color: var(--ink-2); font-size: var(--t-14); }
+.alist { display: grid; }
+.alist li { border-bottom: 1px solid var(--line); }
+.arow { width: 100%; border: 0; background: none; text-align: left; cursor: pointer; display: grid; grid-template-columns: 11rem 5rem minmax(0, 2.2fr) minmax(0, 1.6fr) minmax(0, 1.4fr) 1.5rem; gap: var(--s-4); align-items: center; padding: 14px 0; }
+.arow:hover { background: var(--white); }
+.arow .t { font-weight: 700; }
+.arow .t small { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--t-14); }
+.arow .y, .arow .k { font-family: var(--f-mono); font-size: var(--t-12); color: var(--ink-2); }
+.arow .p { font-size: var(--t-14); font-weight: 700; color: var(--red-d); }
+.arow .s { font-size: var(--t-14); color: var(--ink-2); }
+.arow .go { color: var(--red); font-weight: 700; }
+.arow img { width: 11rem; height: 8.25rem; object-fit: cover; object-position: center; border: 1px solid var(--line); background: var(--paper); }
+@media (max-width: 900px) { .arow { grid-template-columns: 7rem minmax(0, 1fr) 1.2rem; gap: var(--s-3); } .arow img { width: 7rem; height: 5.25rem; grid-row: span 2; } .arow .y, .arow .s { display: none; } .arow .k { grid-column: 2; } .arow .p { grid-column: 2; } .arow .t { grid-column: 2; grid-row: 1; } .arow .go { grid-column: 3; grid-row: 1 / span 2; } }
+
+/* ---------- research ---------- */
+.rtable { width: 100%; border-collapse: collapse; font-size: var(--t-14); }
+.rtable th { text-align: left; font-family: var(--f-mono); font-weight: 500; font-size: var(--t-12); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding: 10px var(--s-3) 10px 0; border-bottom: 1px solid var(--ink); }
+.rtable td { padding: 16px var(--s-3) 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rtable td:first-child { font-family: var(--f-mono); white-space: nowrap; }
+.rtable .ttl { font-weight: 700; font-size: var(--t-16); line-height: 1.45; }
+.rtable .ttl small { display: block; font-weight: 400; color: var(--ink-2); font-size: var(--t-14); margin-top: 2px; }
+.rtype { display: inline-block; font-family: var(--f-mono); font-size: 0.6875rem; letter-spacing: 0.04em; padding: 2px 7px; border: 1px solid var(--ink); white-space: nowrap; }
+.rtype--award { background: var(--red); border-color: var(--red); color: var(--paper); }
+.rtype--prep { border-style: dashed; }
+.lock { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); font-size: var(--t-12); margin-top: 6px; }
+.tablewrap { overflow-x: auto; }
+@media (max-width: 760px) {
+  .rtable thead { display: none; }
+  .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; }
+  .rtable tr { border-bottom: 1px solid var(--line); padding-block: var(--s-3); }
+  .rtable td { border: 0; padding: 2px 0; }
+}
+
+/* ---------- award board (signature) ---------- */
+.board-act [data-sc-stage] { background: var(--dark); color: var(--paper); padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px)); }
+.board-act__in { height: 100%; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-items: center; padding-block: var(--s-5); }
+.board-act__title { display: flex; align-items: baseline; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-5); }
+.board-act__title h2 { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-48); line-height: 1; letter-spacing: -0.02em; }
+.board-act__title .n { font-family: var(--f-head); font-stretch: 125%; font-weight: 800; font-size: var(--t-48); color: var(--red-l); line-height: 1; font-variant-numeric: tabular-nums; }
+.board-act__title p { color: var(--dark-2); font-size: var(--t-14); width: 100%; }
+.board { background: #252321; padding: var(--s-5); box-shadow: inset 0 2px 0 #0d0c0b, 0 1px 0 #3d3a36; }
+.board__row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s-4); align-items: center; padding-block: 10px; border-bottom: 1px solid #0d0c0b; }
+.board__row:last-of-type { border-bottom: 0; }
+.board__key { color: var(--dark-2); }
+.flap { display: flex; flex-wrap: wrap; gap: 3px; min-height: 2.4rem; perspective: 400px; }
+.flap span { position: relative; display: inline-grid; place-items: center; min-width: 1.4em; height: 1.85em; padding: 0 3px; background: #0f0e0d; color: var(--paper); font-size: var(--t-20); font-weight: 700; line-height: 1; border-radius: 2px; }
+.flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #000; }
+.flap span.sp { background: transparent; min-width: 0.45em; }
+.flap span.sp::after { display: none; }
+.flap--year span { font-family: var(--f-mono); font-weight: 500; color: var(--org); }
+.flap--prize span { color: var(--red-l); }
+.flap span.go { animation: flip 240ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes flip { 0% { transform: rotateX(88deg); } 100% { transform: rotateX(0); } }
+.board__foot { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); margin-top: var(--s-4); flex-wrap: wrap; }
+.board__org { color: var(--dark-2); font-size: var(--t-14); }
+.board__open { border: 0; background: var(--red); color: var(--paper); font-weight: 700; font-size: var(--t-14); padding: 8px 14px; cursor: pointer; }
+.board__open:hover { background: var(--red-d); }
+.plist button { width: 100%; color: var(--dark-2); background: none; border: 0; border-bottom: 1px solid var(--dark-line); display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: var(--s-3); text-align: left; padding: 7px 0; cursor: pointer; font-size: var(--t-14); line-height: 1.35; }
+.plist button:hover { color: var(--paper); }
+.plist .y { font-family: var(--f-mono); font-size: var(--t-12); padding-top: 2px; }
+.plist .is-on { color: var(--paper); box-shadow: inset 3px 0 0 var(--red); padding-left: 12px; }
+.plist .is-on .y { color: var(--org); }
+.plist .is-on b { color: var(--red-l); }
+.board-nav { display: none; }
+@media (max-width: 900px) {
+  .plist { display: none; }
+  .board-nav { display: flex; align-items: center; justify-content: space-between; margin-top: var(--s-3); color: var(--dark-2); font-family: var(--f-mono); font-size: var(--t-14); }
+  .board-nav button { width: 44px; height: 44px; border: 1px solid var(--dark-line); background: #252321; color: var(--paper); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .board-nav button:disabled { opacity: 0.35; }
+  .board-act__in { align-content: start; }
+}
+@media (max-width: 900px) {
+  .board-act__in { grid-template-columns: 1fr; gap: var(--s-4); align-content: start; padding-top: var(--s-4); }
+  .board-act__title { margin-bottom: var(--s-3); }
+  .board { padding: var(--s-3); }
+  .board__row { grid-template-columns: 3.6rem minmax(0, 1fr); gap: var(--s-3); padding-block: 6px; }
+  .flap { min-height: 1.9rem; }
+  .flap span { font-size: 0.875rem; }
+  .plist button { grid-template-columns: 4.6rem minmax(0, 1fr); padding: 3px 0; font-size: 0.75rem; }
+  .plist .w { display: none; }
+}
+@media (max-height: 760px) and (min-width: 901px) { .plist button { padding: 4px 0; font-size: 0.8125rem; } }
+
+/* ---------- capabilities ---------- */
+.capgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-left: 1px solid var(--line); }
+.capgrid > div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); background: var(--white); }
+.capgrid h3 { font-size: var(--t-12); }
+.capgrid .big { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-25); line-height: 1.2; letter-spacing: -0.01em; }
+.capgrid .note { color: var(--ink-2); font-size: var(--t-14); }
+.capgrid--2 { margin-top: var(--s-6); }
+.lv { display: grid; gap: var(--s-3); }
+.lv div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; align-items: center; gap: var(--s-3); font-size: var(--t-14); }
+.lv b { font-weight: 700; }
+.lv .bar5 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.lv .bar5 i { height: 8px; background: var(--line); }
+.lv .bar5 i.on { background: var(--ink); }
+.lv .lvl { font-family: var(--f-mono); font-size: var(--t-12); }
+.certs { margin-top: var(--s-8); }
+.certs__head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--s-2); border-bottom: 1px solid var(--ink); padding-bottom: var(--s-3); margin-bottom: var(--s-4); }
+.certs__head h3 { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-25); }
+.certs__head p { color: var(--ink-2); font-size: var(--t-14); }
+.cgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+.cert { border: 1px solid var(--line); background: var(--white); padding: var(--s-3) var(--s-4); display: grid; gap: 2px; border-left: 4px solid var(--red); }
+.cert--g { border-left-color: var(--ink); }
+.cert b { font-size: var(--t-14); font-weight: 700; word-break: keep-all; }
+.cert small { font-size: var(--t-12); color: var(--ink-2); }
+@media (max-width: 1000px) { .capgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .capgrid { grid-template-columns: 1fr; } .cgrid { grid-template-columns: 1fr; } }
+
+/* ---------- CV / close ---------- */
+.cv { background: var(--paper); padding-top: var(--s-9); padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 2px solid var(--ink); }
+.cv__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7); align-content: center; padding-block: var(--s-6); }
+.cv h2 { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-48); line-height: 1; letter-spacing: -0.02em; margin-bottom: var(--s-5); }
+.cvlist { border-top: 2px solid var(--ink); }
+.cvlist > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--s-4); padding-block: 12px; border-bottom: 1px solid var(--line); font-size: var(--t-14); }
+.cvlist dd { font-weight: 500; }
+.cvlist dd small { display: block; color: var(--ink-2); font-weight: 400; }
+.road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: var(--s-5); }
+.road div { border-top: 3px solid var(--ink); padding: var(--s-2) var(--s-3) 0 0; font-size: var(--t-14); }
+.road div:last-child { border-color: var(--red); }
+.road b { display: block; font-family: var(--f-mono); font-size: var(--t-12); font-weight: 500; }
+.contact { display: grid; gap: var(--s-3); align-content: start; }
+.contact .btn { justify-content: space-between; padding: 14px 16px; font-size: var(--t-16); }
+.contact__mail { font-family: var(--f-mono); font-size: var(--t-14); color: var(--ink-2); user-select: all; }
+.colophon { border-top: 1px solid var(--line); padding-block: var(--s-4); display: flex; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; color: var(--ink-2); font-size: var(--t-12); }
+@media (max-width: 900px) { .cv__in { grid-template-columns: 1fr; gap: var(--s-6); align-content: start; } .cvlist > div { grid-template-columns: 6.5rem minmax(0, 1fr); padding-block: 8px; } }
+
+/* ---------- modal: case study ---------- */
+.sheet { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+.sheet::backdrop { background: rgb(26 26 26 / 0.55); }
+.sheet__bar { position: sticky; top: 0; z-index: 4; background: var(--paper); border-bottom: 1px solid var(--line); }
+.sheet__bar .wrap { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding-top: env(safe-area-inset-top, 0px); }
+.sheet__steps { display: flex; gap: var(--s-4); overflow-x: auto; }
+.sheet__steps a { text-decoration: none; font-family: var(--f-mono); font-size: var(--t-12); color: var(--ink-2); white-space: nowrap; }
+.sheet__steps a:hover { color: var(--red-d); }
+.sheet__close { border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 700; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.sheet__close:hover { background: var(--red); border-color: var(--red); }
+.cs__head { padding-block: var(--s-8) var(--s-6); display: grid; gap: var(--s-4); }
+.cs__head h2 { font-family: var(--f-head); font-stretch: 106%; font-weight: 700; font-size: var(--t-72); line-height: 1.02; letter-spacing: -0.03em; max-width: 16em; text-wrap: balance; }
+.cs__head .sub { font-size: var(--t-20); color: var(--ink-2); max-width: 40em; }
+.csmeta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.csmeta > div { padding: var(--s-3) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.csmeta > div + div { padding-left: var(--s-4); border-left: 1px solid var(--line); }
+.csmeta dd { font-weight: 500; font-size: var(--t-14); margin-top: 4px; }
+@media (max-width: 900px) { .csmeta { grid-template-columns: repeat(2, minmax(0, 1fr)); } .csmeta > div:nth-child(odd) { padding-left: 0; border-left: 0; } }
+.step { padding-block: var(--s-8); border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s-6); scroll-margin-top: calc(var(--bar-h) + 8px); }
+.step__label { position: sticky; top: calc(var(--bar-h) + var(--s-5)); align-self: start; }
+.step__label .no { font-family: var(--f-mono); font-size: var(--t-14); color: var(--red-d); }
+.step__label h3 { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-25); line-height: 1.15; margin-top: 4px; }
+.step__label p { color: var(--ink-2); font-size: var(--t-14); margin-top: var(--s-2); }
+.step__body { display: grid; gap: var(--s-5); min-width: 0; }
+.step__body .lead { font-size: var(--t-20); font-weight: 500; line-height: 1.5; max-width: 34em; }
+.pts { display: grid; gap: var(--s-2); max-width: 44em; }
+.pts li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: var(--s-2); }
+.pts li::before { content: ""; width: 7px; height: 7px; background: var(--red); margin-top: 0.62em; }
+.kv { display: grid; border-top: 1px solid var(--ink); max-width: 44em; }
+.kv div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--s-4); padding-block: 10px; border-bottom: 1px solid var(--line); font-size: var(--t-14); }
+.kv dd { font-weight: 500; }
+.prize { background: var(--red); color: var(--paper); padding: var(--s-4) var(--s-5); display: grid; gap: 2px; max-width: 44em; }
+.prize b { font-size: var(--t-20); }
+.prize span { font-size: var(--t-14); }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
+.fig { display: grid; gap: var(--s-2); min-width: 0; }
+.fig--l { grid-column: 1 / -1; }
+.fig button { width: 100%; justify-self: stretch !important; }
+.fig img { width: 100% !important; height: auto !important; display: block; }
+@media (max-width: 700px) { .figs { grid-template-columns: 1fr; } .fig--p { grid-column: 1 / -1; } }
+.fig figcaption { font-size: var(--t-12); color: var(--ink-2); font-family: var(--f-mono); }
+.slot { position: relative; min-height: 13rem; border: 1px dashed var(--line-2); background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px, var(--white);
+  display: grid; place-content: center; gap: var(--s-2); padding: var(--s-5); text-align: center; color: var(--ink-2); font-size: var(--t-14); }
+.slot b { color: var(--ink); font-size: var(--t-16); }
+.slot code { font-family: var(--f-mono); font-size: var(--t-12); background: var(--paper); border: 1px solid var(--line); padding: 2px 6px; color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.proof { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+.proof figure { display: grid; gap: 4px; max-width: 12rem; }
+.proof button { padding: 0; border: 1px solid var(--line); background: var(--white); cursor: zoom-in; }
+.proof img { max-height: 9rem; width: auto; }
+.proof figcaption { font-size: var(--t-12); color: var(--ink-2); }
+@media (max-width: 900px) { .step { grid-template-columns: 1fr; gap: var(--s-4); padding-block: var(--s-7); } .step__label { position: static; } .cs__head { padding-block: var(--s-6) var(--s-5); } .cs__head h2 { font-size: var(--t-48); } }
+
+/* drawing viewer */
+.viewer { border: 1px solid var(--ink); background: var(--white); }
+.viewer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); align-items: center; padding: var(--s-2); border-bottom: 1px solid var(--ink); }
+.viewer__tabs, .viewer__tools, .viewer__layers { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.viewer button { border: 1px solid var(--line-2); background: var(--paper); padding: 5px 9px; font-size: var(--t-12); font-family: var(--f-mono); cursor: pointer; }
+.viewer button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.viewer button:disabled { opacity: 0.5; cursor: not-allowed; }
+.viewer__stage { position: relative; height: min(72vh, 46rem); overflow: hidden; cursor: grab; touch-action: none; background:
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 32px, var(--paper); }
+.viewer__stage.drag { cursor: grabbing; }
+.viewer__canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.viewer__canvas img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+.viewer__canvas .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.viewer__foot { display: flex; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; padding: var(--s-2) var(--s-3); border-top: 1px solid var(--line); font-size: var(--t-12); color: var(--ink-2); font-family: var(--f-mono); }
+/* before / after */
+.ba { position: relative; border: 1px solid var(--ink); overflow: hidden; background: var(--white); }
+.ba img { display: block; width: 100%; }
+.ba__after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x, 50%)); }
+.ba__after img { width: 100%; height: 100%; object-fit: cover; }
+.ba__line { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; background: var(--red); }
+.ba input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: ew-resize; }
+
+/* zoom + modals */
+.zoom { position: fixed; inset: 0; z-index: 9; background: rgb(20 20 20 / 0.96); overflow: auto; display: grid; place-items: center; padding: 56px var(--gr) 24px var(--gl); cursor: zoom-out; }
+.zoom img { max-width: 100%; max-height: calc(100vh - 96px); width: auto; height: auto; cursor: zoom-in; }
+.zoom.full { display: block; }
+.zoom.full img { max-width: none; max-height: none; margin: 0 auto; cursor: zoom-out; }
+.zoom__close { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); border: 0; background: var(--paper); color: var(--ink); font-weight: 700; padding: 8px 14px; cursor: pointer; }
+.pdfmodal { border: 1px solid var(--ink); padding: 0; max-width: min(34rem, calc(100% - 32px)); background: var(--paper); color: var(--ink); }
+.pdfmodal::backdrop { background: rgb(26 26 26 / 0.55); }
+.pdfmodal__in { padding: var(--s-6); display: grid; gap: var(--s-4); }
+.pdfmodal h2 { font-family: var(--f-head); font-stretch: 112%; font-weight: 700; font-size: var(--t-25); }
+.pdfopt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); align-items: center; border: 1px solid var(--line-2); background: var(--white); padding: var(--s-4); }
+.pdfopt b { display: block; }
+.pdfopt small { color: var(--ink-2); font-size: var(--t-14); }
+.pdfopt .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 99; background: var(--ink); color: var(--paper); padding: 10px 16px; font-size: var(--t-14); max-width: calc(100% - 32px); }
+
+/*MOTION*/
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+.card__img img, .arow img, .fig img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover .card__img img { transform: scale(1.06); }
+.arow:hover img { transform: scale(1.05); }
+.fig:hover img { transform: scale(1.02); }
+.fig button { overflow: hidden; }
+.card { transition: transform .35s ease, box-shadow .35s ease; }
+.card:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--ink); }
+.hero h1 { animation: h1in 1s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1 em { font-style: normal; background: linear-gradient(var(--red), var(--red)) no-repeat 0 92% / 0 .14em; animation: emsweep 1.2s .6s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes h1in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes emsweep { to { background-size: 100% .14em; } }
+.ticker { background: var(--red); color: var(--paper); overflow: hidden; white-space: nowrap; border-block: 2px solid var(--ink); font-family: var(--f-head); font-stretch: 112%; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: clamp(1.1rem, 2.4vw, 1.7rem); }
+.ticker__in { display: inline-flex; gap: 2.2rem; padding: .7rem 0; animation: tick 48s linear infinite; }
+.ticker__in span::after { content: "\2726"; margin-left: 2.2rem; color: var(--ink); }
+.ticker:hover .ticker__in { animation-play-state: paused; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .hero h1, .hero h1 em, .ticker__in { animation: none; } .hero h1 em { background-size: 100% .14em; } .card, .card__img img, .arow img, .fig img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .flap span.go { animation: none; } }
+@media (max-width: 700px) { .filters { flex-wrap: nowrap; overflow-x: auto; width: 100%; } .filters button { white-space: nowrap; } }
+</style>
+
+<span data-sc-progress></span>
+
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="bar__name" href="#top"><b>Hee-Kyung Jeong</b><span>정희경 · B.Arch Candidate</span></a>
+    <nav aria-label="Sections">
+      <a href="#works">Works</a>
+      <a href="#research">Research</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#cv">CV</a>
+    </nav>
+    <div class="bar__act">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">KR</button>
+      </div>
+      <button class="btn btn--red" type="button" data-pdf aria-label="PDF Portfolio"><span class="lbl i18n" lang="en">PDF Portfolio</span><span class="lbl i18n" lang="ko">PDF 포트폴리오</span> <span aria-hidden="true">↓</span></button>
+      <a class="btn btn--ghost" data-linkedin href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <button class="btn btn--ghost" type="button" data-copy-email><span class="i18n" lang="en">Copy Email</span><span class="i18n" lang="ko">이메일 복사</span></button>
+    </div>
+  </div>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<main id="top">
+
+  <!-- 00 · HERO (pin, greet). Planes: drawing grid (back), red arcs (mid, parallax), type (front). -->
+  <section class="hero" data-sc-act="flow" data-sc-drift="#F8F7F4">
+    <div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__arcs" data-sc-parallax="-1.4" aria-hidden="true">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMax meet">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#f3ad47" stroke-width="7"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#cc2a1e" stroke-width="7"/>
+          <circle cx="100" cy="100" r="68" fill="none" stroke="#b71d14" stroke-width="7"/>
+          <circle cx="100" cy="100" r="56" fill="none" stroke="#1A1A1A" stroke-width="7"/>
+          <circle cx="100" cy="100" r="40" fill="#cc2a1e"/>
+        </svg>
+      </div>
+      <div class="hero__in">
+        <div class="wrap">
+          <p class="hero__who"><b>Hee-Kyung Jeong</b><span>정희경</span><span class="cap">Architecture Portfolio</span></p>
+          <h1><span class="i18n" lang="en"><em>Art &amp; Exhibition Spaces</em>, Old Downtown Regeneration, and Tectonic Architecture</span><span class="i18n" lang="ko"><em>미술·전시 공간</em>, 원도심 재생, 그리고 구축의 건축</span></h1>
+          <p class="hero__sub"><span class="i18n" lang="en">B.Arch candidate (5-year program) at Sun Moon University, expected graduation Dec 2027, focusing on adaptive reuse in old downtowns, exhibition spatial sequences, and modular timber-concrete construction.</span><span class="i18n" lang="ko">선문대학교 5년제 건축학 학사 과정(2027년 12월 졸업 예정). 원도심 유휴공간의 용도 전환, 전시 공간의 동선 시퀀스, 목구조·콘크리트 모듈러 구축을 다룹니다.</span></p>
+          <ul class="badges">
+            <li class="badge"><span class="i18n" lang="en">5-Year B.Arch Candidate</span><span class="i18n" lang="ko">5년제 건축학 학사 과정</span></li>
+            <li class="badge"><span class="i18n" lang="en">KHA Paper Award 2026</span><span class="i18n" lang="ko">한국주거학회 우수 발표 논문상</span></li>
+            <li class="badge"><span class="i18n" lang="en">2027 International Conferences · in preparation (Hannover · Dublin · Porto)</span><span class="i18n" lang="ko">2027 국제학술대회 준비 (하노버 · 더블린 · 포르투)</span></li>
+          </ul>
+          <dl class="summary">
+            <div><dt class="cap">Tools</dt><dd>Revit · AutoCAD · SketchUp · Enscape · Illustrator</dd></div>
+            <div><dt class="cap"><span class="i18n" lang="en">Role range</span><span class="i18n" lang="ko">역할</span></dt><dd><span class="i18n" lang="en">Sole designer · research, drawings, details in teams</span><span class="i18n" lang="ko">단독 설계 · 팀 내 조사·도면·디테일</span></dd></div>
+            <div><dt class="cap"><span class="i18n" lang="en">Languages</span><span class="i18n" lang="ko">언어</span></dt><dd>Korean (Native) · English A2 · German A1</dd></div>
+            <div><dt class="cap"><span class="i18n" lang="en">Record</span><span class="i18n" lang="ko">기록</span></dt><dd><span class="i18n" lang="en">13 awards · 12 licences · 2021–2026</span><span class="i18n" lang="ko">수상 13 · 자격 12 · 2021–2026</span></dd></div>
+          </dl>
+          <div class="hero__cta">
+            <a class="btn btn--red" href="#works"><span class="i18n" lang="en">View works</span><span class="i18n" lang="ko">작품 보기</span> <span aria-hidden="true">→</span></a>
+            <a class="btn" href="#cv">CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · SELECTED WORKS (flow) -->
+  <div class="ticker" aria-hidden="true"><div class="ticker__in" id="tickerIn"></div></div>
+
+  <section id="works" class="sec" data-sc-act="flow" data-sc-drift="#F8F7F4">
+    <div class="wrap">
+      <div class="sec__head" data-sc-in>
+        <span class="sec__no">01</span>
+        <h2>Selected Works</h2>
+        <p><span class="i18n" lang="en">Each card shows role, tools and system first. Open a card for the four-step case study.</span><span class="i18n" lang="ko">카드마다 역할·툴·시스템을 먼저 표기했습니다. 카드를 열면 4단계 상세가 나옵니다.</span></p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="exhibition" aria-pressed="false">Exhibition &amp; Art</button>
+        <button type="button" data-filter="urban" aria-pressed="false">Urban Regeneration</button>
+        <button type="button" data-filter="tectonic" aria-pressed="false">Tectonic Housing</button>
+      </div>
+      <div class="cards" id="cards"></div>
+
+      <div class="archive">
+        <div class="archive__head">
+          <h3><span class="i18n" lang="en">Competition &amp; Studio Archive</span><span class="i18n" lang="ko">공모전 · 스튜디오 아카이브</span></h3>
+          <p id="archiveCount"></p>
+        </div>
+        <ul class="alist" id="alist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · RESEARCH (flow table) -->
+  <section id="research" class="sec" data-sc-act="flow" data-sc-drift="#F8F7F4" style="padding-bottom: var(--s-9)">
+    <div class="wrap">
+      <div class="sec__head" data-sc-in>
+        <span class="sec__no">02</span>
+        <h2>Research &amp; Academic Archive</h2>
+        <p><span class="i18n" lang="en">Titles and stages only. Data and drawings of unpublished work stay private until presentation.</span><span class="i18n" lang="ko">제목과 진행 단계만 공개합니다. 발표 전 연구의 데이터·도면은 비공개입니다.</span></p>
+      </div>
+      <div class="tablewrap">
+        <table class="rtable">
+          <thead><tr><th>Year</th><th>Type</th><th>Title</th><th>Venue</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>2027</td>
+              <td><span class="rtype rtype--prep">Conference Abstract</span></td>
+              <td><p class="ttl"><span class="i18n" lang="en">Conference abstract · urban regeneration (title withheld)</span><span class="i18n" lang="ko">학회 초록 · 도시재생 분야 (제목 비공개)</span></p>
+                <p class="lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6" fill="none" stroke="currentColor"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor"/></svg><span class="i18n" lang="en">Details confidential prior to presentation</span><span class="i18n" lang="ko">발표 전까지 세부 내용 비공개</span></p></td>
+              <td>AMPS · Livable Towns, Cities, Regions (Dublin, June 2027)<br>AMPS · Heritages 2027 (Porto, July 2027)</td>
+              <td><span class="i18n" lang="en">In preparation</span><span class="i18n" lang="ko">투고 준비 중</span></td>
+            </tr>
+            <tr>
+              <td>2027</td>
+              <td><span class="rtype rtype--prep">Conference PoD</span></td>
+              <td><p class="ttl"><span class="i18n" lang="en">Presentation on Demand · crime prevention and design (title withheld)</span><span class="i18n" lang="ko">Presentation on Demand · 범죄예방·설계 분야 (제목 비공개)</span></p>
+                <p class="lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6" fill="none" stroke="currentColor"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor"/></svg><span class="i18n" lang="en">Abstract and design details confidential prior to presentation</span><span class="i18n" lang="ko">발표 전까지 요약·설계 디테일 비공개</span></p></td>
+              <td><span class="i18n" lang="en">32nd German Congress on Crime Prevention (Deutscher Präventionstag), Hannover, 24–25 May 2027 · Presentation on Demand</span><span class="i18n" lang="ko">제32회 독일 범죄예방회의(Deutscher Präventionstag), 하노버, 2027-05-24~25 · Presentation on Demand</span></td>
+              <td><span class="i18n" lang="en">Application in preparation (deadline 2026-12-15)</span><span class="i18n" lang="ko">신청 준비 중 (마감 2026-12-15)</span></td>
+            </tr>
+            <tr>
+              <td>–</td>
+              <td><span class="rtype">Paper Submitted</span></td>
+              <td><p class="ttl"><span class="i18n" lang="en">Journal manuscript · urban regeneration (title withheld while under review)</span><span class="i18n" lang="ko">학술지 투고 논문 · 도시재생 분야 (심사 중 제목 비공개)</span></p>
+                <p class="lock"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="5" width="8" height="6" fill="none" stroke="currentColor"/><path d="M4 5V3.5a2 2 0 0 1 4 0V5" fill="none" stroke="currentColor"/></svg><span class="i18n" lang="en">Data private under review</span><span class="i18n" lang="ko">심사 중 데이터 비공개</span></p></td>
+              <td>–</td>
+              <td><span class="i18n" lang="en">Submitted</span><span class="i18n" lang="ko">투고 완료</span></td>
+            </tr>
+            <tr>
+              <td>2026</td>
+              <td><span class="rtype rtype--award">Award</span></td>
+              <td><p class="ttl"><span class="i18n" lang="en">Housing Environment Characteristics and Improvement Directions in a Koryoin-Concentrated Residential Area</span><span class="i18n" lang="ko">고려인 밀집 거주지역의 주거환경 특성분석 및 개선방향 연구</span><small>Jeong H.-K., Lee H.-W., Yoo H.-Y. · <button type="button" class="linkish" data-open="goryeoin" style="border:0;background:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit">poster</button></small></p></td>
+              <td><span class="i18n" lang="en">Korean Housing Association (KHA), 2026 Spring Conference</span><span class="i18n" lang="ko">(사)한국주거학회 2026 춘계학술발표대회</span></td>
+              <td><span class="i18n" lang="en">Excellent Paper Presentation Award · 2026-05-29</span><span class="i18n" lang="ko">우수 발표 논문상 · 2026-05-29</span></td>
+            </tr>
+            <tr>
+              <td>2026</td>
+              <td><span class="rtype rtype--award">Workshop Award</span></td>
+              <td><p class="ttl"><span class="i18n" lang="en">Pedestrian Environment and Safety Proposal, Bongmyeong-dong, Cheonan (QGIS &amp; AI)</span><span class="i18n" lang="ko">천안 봉명동 보행 환경 개선 및 안전성 강화 제안 (QGIS &amp; AI)</span><small>Jeong H.-K., Yoo J.-W., Oh J.-H. · <button type="button" data-open="walk" style="border:0;background:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit">panel</button></small></p></td>
+              <td>ca:+su Summer Workshop 2026</td>
+              <td><span class="i18n" lang="en">Commendation (regional co-prosperity) · 2026-06-24</span><span class="i18n" lang="ko">표창장 (지역상생 분야) · 2026-06-24</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02b · AWARD BOARD (pin, peak, signature: Fallblatt) -->
+  <section id="awards" class="board-act" data-sc-act="pin" data-sc-span="5.6" data-sc-drift="#1A1A1A">
+    <div data-sc-stage>
+      <div class="wrap board-act__in">
+        <div>
+          <div class="board-act__title">
+            <h2>Awards</h2>
+            <span class="n" data-sc-count="0 13" data-sc-count-at="0 0.08">13</span>
+            <p><span class="i18n" lang="en">Competitions, studio and research awards, 2021–2026. The board advances as you scroll.</span><span class="i18n" lang="ko">2021–2026 공모전·스튜디오·연구 수상. 스크롤하면 안내판이 한 칸씩 넘어갑니다.</span></p>
+          </div>
+          <div class="board" aria-live="polite">
+            <div class="board__row"><span class="board__key cap">Date</span><div class="flap flap--year" id="fYear"></div></div>
+            <div class="board__row"><span class="board__key cap">Award</span><div class="flap flap--prize" id="fPrize"></div></div>
+            <div class="board__row"><span class="board__key cap">Work</span><div class="flap" id="fWork"></div></div>
+            <div class="board__foot"><p class="board__org" id="fOrg"></p><button class="board__open" id="fOpen" type="button">Open project</button></div>
+          </div>
+          <div class="board-nav"><button type="button" id="awPrev" aria-label="Previous award">&lsaquo;</button><span id="awCount" aria-live="polite"></span><button type="button" id="awNext" aria-label="Next award">&rsaquo;</button></div>
+        </div>
+        <ol class="plist" id="plist" aria-label="Award list"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · CAPABILITIES (flow) -->
+  <section id="capabilities" class="sec" data-sc-act="flow" data-sc-drift="#F8F7F4">
+    <div class="wrap">
+      <div class="sec__head" data-sc-reveal="right" data-sc-reveal-at="0.02 0.22">
+        <span class="sec__no">03</span>
+        <h2>Technical Capabilities</h2>
+        <p><span class="i18n" lang="en">Primary stack first. Licences below are the evidence.</span><span class="i18n" lang="ko">주력 툴을 먼저, 아래 자격증이 근거입니다.</span></p>
+      </div>
+      <div class="capgrid">
+        <div><h3 class="cap">BIM &amp; CAD</h3><p class="big">Revit · AutoCAD</p><p class="note"><span class="i18n" lang="en">Drawings and documentation. Computer-aided architectural and civil drafting licences (2021).</span><span class="i18n" lang="ko">도면 작성. 전산응용건축제도·토목제도기능사 (2021).</span></p></div>
+        <div><h3 class="cap">3D &amp; Rendering</h3><p class="big">SketchUp · Enscape</p><p class="note"><span class="i18n" lang="en">SketchUp International Expert certificate. 3D printer operation licence for physical output.</span><span class="i18n" lang="ko">스케치업 국제전문가. 3D프린터운용기능사로 모형 출력.</span></p></div>
+        <div><h3 class="cap">Graphics &amp; Diagrams</h3><p class="big">Illustrator</p><p class="note"><span class="i18n" lang="en">GTQi grade 1 (Illustrator), GTQ grade 1 (Photoshop).</span><span class="i18n" lang="ko">GTQi 1급(일러스트), GTQ 1급(포토샵).</span></p></div>
+        <div><h3 class="cap"><span class="i18n" lang="en">Also used · certified</span><span class="i18n" lang="ko">함께 쓴 툴 · 자격</span></h3><p class="big">QGIS · Photoshop · Premiere Pro</p><p class="note"><span class="i18n" lang="en">QGIS risk-factor mapping (ca:+su workshop). Photoshop (GTQ grade 1), Premiere Pro (Adobe Certified Professional).</span><span class="i18n" lang="ko">QGIS 위험인자 지도(ca:+su 워크숍). 포토샵(GTQ 1급), 프리미어(ACP 자격).</span></p></div>
+        <div><h3 class="cap"><span class="i18n" lang="en">Methods</span><span class="i18n" lang="ko">작업 방식</span></h3><p class="big"><span class="i18n" lang="en">Survey · Statistics · Mapping · Models</span><span class="i18n" lang="ko">실측 · 통계 · 지도 · 모형</span></p><p class="note"><span class="i18n" lang="en">Field measurement, statistical and literature research, GIS and AI-assisted analysis, physical and 3D-printed models.</span><span class="i18n" lang="ko">현장 실측, 통계·문헌 조사, GIS·AI 분석, 손모형과 3D 프린팅.</span></p></div>
+        <div><h3 class="cap"><span class="i18n" lang="en">Languages</span><span class="i18n" lang="ko">언어</span></h3>
+          <div class="lv">
+            <div><b>Korean</b><span class="bar5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="lvl">Native</span></div>
+            <div><b>English</b><span class="bar5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="lvl">CEFR A2</span></div>
+            <div><b>German</b><span class="bar5"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span class="lvl">A1 · in progress</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="certs">
+        <div class="certs__head"><h3><span class="i18n" lang="en">Licences &amp; Certificates</span><span class="i18n" lang="ko">자격증</span> · 12</h3><p><span class="i18n" lang="en">Red: national technical qualifications (HRD Korea). Black: graphics and software.</span><span class="i18n" lang="ko">빨강: 국가기술자격(한국산업인력공단). 검정: 그래픽·소프트웨어.</span></p></div>
+        <ul class="cgrid" data-sc-stagger="40">
+          <li class="cert" data-sc-in><b>전산응용건축제도기능사</b><small>Computer-Aided Architectural Drafting</small></li>
+          <li class="cert" data-sc-in><b>전산응용토목제도기능사</b><small>Computer-Aided Civil Drafting</small></li>
+          <li class="cert" data-sc-in><b>실내건축기능사</b><small>Interior Architecture</small></li>
+          <li class="cert" data-sc-in><b>3D프린터운용기능사</b><small>3D Printer Operation</small></li>
+          <li class="cert" data-sc-in><b>건축도장기능사</b><small>Architectural Painting</small></li>
+          <li class="cert" data-sc-in><b>지도제작기능사</b><small>Map Making</small></li>
+          <li class="cert cert--g" data-sc-in><b>GTQ 1급 · 2급</b><small>Photoshop (KPC)</small></li>
+          <li class="cert cert--g" data-sc-in><b>GTQi 1급 · 2급</b><small>Illustrator (KPC)</small></li>
+          <li class="cert cert--g" data-sc-in><b>스케치업 국제전문가</b><small>SketchUp International Expert</small></li>
+          <li class="cert cert--g" data-sc-in><b>Adobe Premiere Pro (ACP)</b><small>Adobe Certified Professional</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · CV & CONTACT (pin, holds to the end) -->
+  <section id="cv" class="cv" data-sc-act="flow" data-sc-drift="#F8F7F4">
+    <div>
+      <div class="wrap cv__in">
+        <div data-sc-in>
+          <h2>CV</h2>
+          <dl class="cvlist">
+            <div><dt class="cap">Education</dt><dd>Sun Moon University, Department of Architecture<small><span class="i18n" lang="en">B.Arch (5-Year Program) · expected graduation Dec 2027</span><span class="i18n" lang="ko">5년제 건축학 학사 · 2027년 12월 졸업 예정</span></small></dd></div>
+            <div><dt class="cap">Training</dt><dd><span class="i18n" lang="en">Korea Specialty Contractor Financial Cooperative, Technical Training Institute · Architectural Information Design (2021)</span><span class="i18n" lang="ko">전문건설공제조합 기술교육원 건축정보설계과 (2021)</span><small><span class="i18n" lang="en">Commendation from the President of HRD Korea, 2021-12-31</span><span class="i18n" lang="ko">한국산업인력공단 이사장 표창, 2021-12-31</span></small></dd></div>
+            <div><dt class="cap">Core focus</dt><dd>Art &amp; Exhibition Spaces · Old Downtown Regeneration · Tectonic &amp; Modular Housing</dd></div>
+            <div><dt class="cap">Languages</dt><dd>Korean (Native) · English (CEFR A2) · German (CEFR A1, in progress)</dd></div>
+          </dl>
+          <div class="road">
+            <div><b>2027-05 – 07</b><span class="i18n" lang="en">Planned: DPT Hannover · AMPS Dublin, Porto</span><span class="i18n" lang="ko">계획: DPT 하노버 · AMPS 더블린, 포르투</span></div>
+            <div><b>2027-12</b><span class="i18n" lang="en">B.Arch graduation</span><span class="i18n" lang="ko">학사 졸업</span></div>
+            <div><b>2028</b><span class="i18n" lang="en">M.Sc. intake, Germany</span><span class="i18n" lang="ko">독일 석사 진학 목표</span></div>
+          </div>
+        </div>
+        <div class="contact" data-sc-in>
+          <p class="cap">Contact</p>
+          <a class="btn" data-linkedin href="#" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <button class="btn" type="button" data-copy-email><span class="i18n" lang="en">Copy email</span><span class="i18n" lang="ko">이메일 복사</span> <span aria-hidden="true">⧉</span></button>
+          <p class="contact__mail" id="mailText"></p>
+          <button class="btn btn--red" type="button" data-pdf><span class="i18n" lang="en">PDF portfolio</span><span class="i18n" lang="ko">PDF 포트폴리오</span> <span aria-hidden="true">↓</span></button>
+        </div>
+      </div>
+      <div class="wrap colophon"><span>Hee-Kyung Jeong · 정희경</span><span><span class="i18n" lang="en">Updated 2026-11-28 · dates in ISO 8601</span><span class="i18n" lang="ko">최종 수정 2026-11-28 · 날짜 ISO 8601</span></span></div>
+    </div>
+  </section>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="csTitle">
+  <div class="sheet__bar">
+    <div class="wrap">
+      <nav class="sheet__steps" aria-label="Case study steps">
+        <a href="#cs-1">01 Context</a><a href="#cs-2">02 Analysis</a><a href="#cs-3">03 Drawings</a><a href="#cs-4">04 Detail</a>
+      </nav>
+      <button class="sheet__close" id="sheetClose" type="button"><span class="i18n" lang="en">Close</span><span class="i18n" lang="ko">닫기</span> ✕</button>
+    </div>
+  </div>
+  <div id="sheetBody"></div>
+  <div class="zoom" id="zoom" hidden><button class="zoom__close" type="button" id="zoomClose">Close</button><img id="zoomImg" alt=""></div>
+</dialog>
+
+<dialog class="pdfmodal" id="pdfModal" aria-labelledby="pdfTitle">
+  <div class="pdfmodal__in">
+    <h2 id="pdfTitle">PDF Portfolio</h2>
+    <div class="pdfopt"><div><b><span class="i18n" lang="en">Graduate application edition</span><span class="i18n" lang="ko">대학원 제출용 요약본</span></b><small>~20 pages</small></div><a class="btn btn--red" id="pdfShort" href="#" target="_blank" rel="noopener">Open</a></div>
+    <div class="pdfopt"><div><b><span class="i18n" lang="en">Master archive</span><span class="i18n" lang="ko">전체 마스터 아카이브</span></b><small>~40 pages</small></div><a class="btn" id="pdfFull" href="#" target="_blank" rel="noopener">Open</a></div>
+    <p class="cap" id="pdfNote"></p>
+    <form method="dialog"><button class="btn" type="submit"><span class="i18n" lang="en">Close</span><span class="i18n" lang="ko">닫기</span></button></form>
+  </div>
+</dialog>
+
+<script>
+/* ===================================================================
+   EDITING GUIDE (replace your own files here)
+   1. CONTACT: put the public email and PDF links in CONTACT below.
+   2. Images: put files in img/ and reference them by file name.
+      Drawings (SVG or high-res PNG) go in the work's `drawings` list:
+        { src: "img/museum-plan.svg", w: 4000, h: 2800, label: {en, ko},
+          layers: { structure: "img/museum-plan-grid.svg", circulation: "img/museum-plan-flow.svg" } }
+      Layers are transparent SVGs drawn at the same size as the base drawing.
+   3. Construction details go in `details` (same shape, no layers).
+      A before/after pair goes in `compare: { before, after, label }`.
+   4. Empty lists show a dashed slot with the exact field to fill.
+   =================================================================== */
+var CONTACT = {
+  linkedin: "https://www.linkedin.com/in/%ED%9D%AC%EA%B2%BD-%EC%A0%95-4986b5431",
+  email: "jke654444@sunmoon.ac.kr",
+  pdfShort: "",           // ~20 p graduate edition (URL)
+  pdfFull: ""             // ~40 p master archive (URL)
+};
+
+function T(en, ko) { return { en: en, ko: ko }; }
+function I(name, w, h, en, ko) { return { src: "img/" + name + ".jpg", w: w, h: h, label: T(en, ko || en) }; }
+
+var WORKS = [
+  { id: "museum", featured: true, cats: ["exhibition"], status: null,
+    title: T("Art Museum · ROCA, Roots of Chungnam Arts", "미술관 · ROCA, Roots of Chungnam Arts"),
+    kind: T("3rd Year Studio, 2nd Semester", "3학년 2학기 설계 스튜디오"),
+    year: T("3rd Year", "3학년"),
+    role: T("Sole Designer (100% individual work)", "단독 설계 (100% 개인 작업)"),
+    tools: ["AutoCAD", "SketchUp", "Enscape", "Illustrator"],
+    system: T("Remodelling: demolition, relocation, extension", "리모델링: 철거·재배치·증축"),
+    problem: T("Existing buildings on Eunhaengnamu-gil (ginkgo street) in Asan, to be turned into a museum for Chungnam art.", "아산 영인면 은행나무길의 기존 건물을 충남 예술을 담는 미술관으로 바꾸는 과제."),
+    resolution: T("Remodel by demolishing, relocating and extending into a museum that threads fragments into Chungnam's art hub.", "철거·재배치·증축으로 파편을 엮어 충남 예술의 거점 미술관으로 리모델링."),
+    context: [["Site", "충청남도 아산시 영인면 은행나무길 일대 · Eunhaengnamu-gil, Yeongin-myeon, Asan"], ["Program", "Art museum · exhibition space"], ["Type", "Studio project, individual"]],
+    lead: T("Fragments woven into the roots of art, connecting Chungnam.", "파편을 엮어 만든 예술의 뿌리, 충남을 잇다."),
+    analysis: [T("Remodelling strategy: demolition, relocation and extension of existing buildings", "기존 건물의 철거 · 재배치 · 증축을 통한 리모델링"),
+               T("Exhibition sequence with galleries, a travel lounge and outdoor terraces", "전시실 · 트레블 라운지 · 야외 테라스로 이어지는 전시 시퀀스"),
+               T("Daylight control in section (skylights, louvres)", "천창·루버를 이용한 자연채광 제어 단면")],
+    analysisImgs: [],
+    drawings: [I("roca-panel", 3000, 6000, "Final panel", "최종 패널"), I("roca-siteplan", 3200, 2534, "Site plan", "배치도"), I("roca-1f", 3200, 2683, "Ground floor plan", "1층 평면도"), I("roca-2f", 3200, 1534, "Second floor plan", "2층 평면도"), I("roca-3f", 3200, 1601, "Third floor plan", "3층 평면도"), I("roca-section", 5000, 1139, "Sections", "단면도"), I("roca-elev", 4000, 2072, "Elevations", "입면도"), I("roca-detail", 3200, 2226, "Partial section detail", "부분 입단면 상세"), I("roca-struct", 3200, 1450, "Structural change diagram", "구조 변경 다이어그램")],
+    details: [], compare: null, prizes: [], proof: [], links: [] },
+
+  { id: "sodam", featured: true, cats: ["urban"], status: null,
+    title: T("Urban Regeneration · Siktak Sodam", "원도심 재생 · 다채로운 문화가 흐르는 소담마을"),
+    kind: T("Team project · Lee Yu-Jin, Jeong Hee-Kyung", "팀 프로젝트 · 이유진, 정희경"),
+    year: T("Studio", "스튜디오"),
+    role: T("Quantitative & statistical research, field investigation, drawings, diagrams, technical detailing", "통계·정량 조사, 현장 조사, 도면, 다이어그램, 디테일"),
+    tools: ["AutoCAD", "Revit", "SketchUp", "Enscape", "Illustrator"],
+    system: T("Village block regeneration", "마을 블록 재생"),
+    problem: T("An old-downtown village where diverse cultures meet; the brief: how its tables, alleys and daily life can come together.", "다양한 문화가 흐르는 원도심 마을. 식탁·골목·일상을 어떻게 이을 것인가."),
+    resolution: T("Data-led diagnosis, then a plan for a hearty table, diverse alleys and rich daily life.", "자료 기반 진단 후, 식탁은 소담하게·골목은 다채롭게·일상은 풍성하게 잇는 재생 계획."),
+    context: [["Team", "Lee Yu-Jin · Jeong Hee-Kyung"], ["Theme", "식탁은 소담하게, 골목은 다채롭게, 일상은 풍성하게"]],
+    lead: T("Prologue, site analysis and problem definition before any form.", "형태보다 먼저 프롤로그, 대지 분석, 문제 정의."),
+    analysis: [T("Panels in order: Prologue, Site Analysis, Problem, SWOT, Concept, Program, Eco System", "패널 순서: PROLOGUE, SITE ANALYSIS, PROBLEM, SWOT, CONCEPT, PROGRAM, ECO SYSTEM"),
+               T("Statistical and field data summarised with ChatGPT, then extended by supplementary research (presented separately, Encouragement Award)", "통계·현장 자료를 ChatGPT로 요약하고 보완 조사로 확장 (별도 발표, 장려상)"),
+               T("Massing models of the whole village and the central building", "마을 전체와 중심 건물의 매스 모형")],
+    analysisImgs: [I("sodam-p1", 1520, 2572, "Prologue · Site analysis · Problem", "PROLOGUE · SITE ANALYSIS · PROBLEM"), I("sodam-p2", 1520, 2572, "SWOT · Concept · Program · Eco system", "SWOT · CONCEPT · PROGRAM · ECO SYSTEM"), I("sodam-ai", 1178, 821, "AI-assisted analysis presentation", "AI 활용 현황분석 발표 자료")],
+    drawings: [I("sodam-panel", 4000, 2829, "Final panel (A0)", "최종 패널 (A0)"), I("sodam-cover", 2400, 2068, "Master plan", "배치 계획도"), I("sodam-p3", 578, 1049, "Boards and massing models", "패널 전체와 매스 모형")],
+    details: [], compare: null,
+    prizes: [T("Excellence Award (school) · Sun Moon University Architecture Exhibition", "교내 우수작품상 · 선문대학교 건축학전공 (선문건축전)"), T("Encouragement Award · AIK Daejeon-Sejong-Chungnam · \"Sodam Village through AI\"", "장려상 · 대한건축학회 대전·세종·충남지회 · 「Ai를 통한 소담마을」")],
+    proof: [I("sodam-award", 1068, 1528, "Encouragement Award certificate", "장려상 상장")],
+    links: [[T("Online exhibition panels", "선문건축전 온라인 전시"), "https://casu.sunmoon.ac.kr/bbs/exh_view.php?wr_id=841&cc_code=6020"]] },
+
+  { id: "modular", featured: true, cats: ["tectonic"], status: T("In progress", "진행 중"),
+    title: T("Modular Housing · Breathing Between Margins of Time", "모듈러 공동주택 · 시간의 여백 사이에서 삶이 숨쉰다"),
+    kind: T("4th Year Studio · in progress", "4학년 설계 스튜디오 · 진행 중"),
+    year: T("4th Year", "4학년"),
+    role: T("Modular structural grid & spatial system design", "모듈러 구조 그리드 · 공간 시스템 설계"),
+    tools: ["Revit", "AutoCAD", "SketchUp", "Enscape", "Illustrator"],
+    system: T("Precast concrete frame + CLT timber infill", "PC 골조 + CLT 목구조 인필"),
+    problem: T("Multi-family housing that needs a buildable, modular structural order.", "구축 가능한 모듈러 구조 질서가 필요한 공동주택."),
+    resolution: T("A precast concrete frame and CLT timber infill combined on one modular grid and spatial system.", "PC 골조와 CLT 목구조 인필을 하나의 모듈 그리드·공간 시스템으로 결합."),
+    context: [["Site", "Asan Jangjae-ri, block A-5"], ["Team", "Jeong Hee-Kyung · Heo Seong-Hoe"], ["Scale", "168 units · 4 blocks · 5 storeys"], ["Stage", "In progress (4th year)"]],
+    lead: T("Order of the case study: bay logic, PC + CLT diagram, typical plan and section, envelope joint.", "구조 베이 근거 → PC+CLT 결합 다이어그램 → 기준층 평면·단면 → 외피 접합부 순서."),
+    analysis: [T("Social housing on a precast rigid frame with CLT modules: 168 units in four 5-storey blocks on a 16,204 m² site (coverage 16.71 %, floor-area ratio 127.38 %, 260 parking spaces underground)", "PC 라멘 + CLT 모듈 사회주택: 대지 16,204㎡에 지상 5층 4개 동 168세대 (건폐율 16.71 %, 용적률 127.38 %, 지하 주차 260대)"), T("Box module 3,300 × 6,600 × max. 3,000 mm high, with the height fixed by the 4.0 m transport limit", "박스 모듈 3,300 × 6,600 × 높이 3,000 이하, 운송 높이 4.0m 제한을 설계 조건으로 고정"), T("Modules are fixed first and the basement is fitted to them, top to bottom", "모듈을 먼저 확정하고 지하를 거기에 맞추는 위에서 아래 순서"), T("Corridor and balcony are read as one set with the module, carried by an independent timber frame", "복도·발코니를 모듈과 한 세트로 보고 독립 목구조 프레임으로 지지")],
+    analysisImgs: [I("modular-site", 1286, 1223, "Site analysis, Asan Jangjae", "대지 현황 · 입지 분석 (아산 장재)")],
+    drawings: [I("modular-panel", 3200, 6399, "Final panel", "최종 패널"), I("modular-aerial-sw", 2400, 1500, "Aerial view from the south-west", "조감도 (남서)"), I("modular-aerial-se", 2400, 1500, "Aerial view from the south-east", "조감도 (남동)"), I("modular-court", 2400, 1500, "Courtyard of Block 104", "104동 중정"), I("modular-plaza", 2400, 1500, "Plaza", "광장"), I("modular-street", 2400, 1500, "Street view from the south", "남측 거리 조망")],
+    details: [], compare: null, prizes: [], proof: [], links: [] },
+
+  { id: "jincheon", cats: ["urban", "exhibition"], year: T("2026", "2026"),
+    title: T("Lives of Different Hours, Seeping In", "서로 다른 시간대의 삶이 스미다"),
+    kind: T("2026 Saenggeo Jincheon Architecture Design Camp", "2026 생거진천 건축 디자인 캠프"), thumb: "jincheon-panel",
+    prize: T("Excellence Award (Jincheon RISE Director's Prize)", "우수상 (진천RISE사업단장상)"),
+    problem: T("A street split by work and life hours.", "일과 삶의 시간대로 갈라진 거리."),
+    resolution: T("A car-free street and open public space woven into one platform with 28 sky-path pavilions.", "차 없는 거리와 공공공간을 엮은 공공 플랫폼, 28개 하늘길 전시관."),
+    lead: T("Work and life textures, seeping into space.", "일과 삶의 결(Texture), 공간에 스미다."),
+    analysis: [T("Integrated diagram and concept massing", "통합 다이어그램 · 컨셉 매스"), T("28 sky-path exhibition pavilions", "28개 하늘길 전시관 (분동 전시관)"), T("Above- and below-ground plans", "지상 · 지하 계획"), T("Use sequence from morning to night", "아침부터 밤까지 통합적 이용 시퀀스")],
+    context: [["Hosts", "진천지역건축사회 · 진천군 · 우석대학교 진천캠퍼스"], ["Date", "2026-07-11 (presentation and award)"]],
+    drawings: [I("jincheon-panel", 2475, 3517, "Competition board", "작품 패널")],
+    prizes: [T("Excellence Award (Jincheon RISE Director's Prize)", "우수상 (진천RISE사업단장상)")], proof: [] },
+
+  { id: "walk", cats: ["urban"], year: T("2026", "2026"),
+    title: T("Pedestrian Safety, Bongmyeong-dong", "보행 환경 개선 및 안전성 강화 제안"),
+    kind: T("ca:+su QGIS & AI Workshop · team of 3", "ca:+su QGIS & AI 워크숍 · 3인 팀"), thumb: "walk-panel",
+    prize: T("Commendation (regional co-prosperity)", "표창장 (지역상생 분야)"),
+    problem: T("Unsafe walking on Street No. 2 of an old residential area in Cheonan.", "천안 봉명동 노후주거지 2번 가로의 보행 위험."),
+    resolution: T("Survey, QGIS risk maps and AI analysis lead to CCTV, lighting, separated paths and parklets.", "실측 · QGIS 위험인자 지도 · AI 분석으로 CCTV · 보안등 · 보차분리 · 파크렛 제안."),
+    lead: T("From field survey to A1 exhibition in four days.", "4일 동안 실측부터 A1 패널 전시까지."),
+    analysis: [T("Field survey → QGIS risk-factor map → AI analysis", "현장 실측 → QGIS 위험인자 지도 → AI 분석"), T("Pedestrian vulnerability and safety maps", "보행취약지도 · 보행안전지도"), T("CCTV, security lighting, pedestrian separation, parklets", "CCTV · 보안등 · 보차분리 · 파크렛")],
+    context: [["Team", "Jeong Hee-Kyung · Yoo Jin-Wook · Oh Ji-Hoon"], ["Date", "2026-06-19 – 06-24"], ["Hosts", "ca:+su · NRF · Sun Moon Univ. Regional Culture Innovation Center · Cheonan Urban Regeneration Support Center"]],
+    analysisImgs: [I("walk-panel", 3200, 4530, "A1 exhibition panel", "A1 전시 패널")], drawings: [],
+    prizes: [T("Commendation (regional co-prosperity), 2026-06-24", "표창장 (지역상생 분야), 2026-06-24")],
+    proof: [I("walk-award", 291, 180, "Commendation", "표창장"), I("walk-poster", 235, 333, "Workshop poster", "워크숍 포스터")] },
+
+  { id: "goryeoin", cats: ["urban"], year: T("2026", "2026"),
+    title: T("Koryoin Residential Area Study", "고려인 밀집 거주지역 주거환경 연구"),
+    kind: T("KHA 2026 Spring Conference · paper", "한국주거학회 2026 춘계학술발표대회 · 논문"), thumb: "goryeoin-poster",
+    prize: T("Excellent Paper Presentation Award", "우수 발표 논문상"),
+    problem: T("Housing and living-sphere problems in a Koryoin-concentrated area of Sinchang-myeon, Asan.", "아산 신창면 고려인 밀집 거주지의 주거환경 문제."),
+    resolution: T("Improvement directions at housing, living-sphere and community-management levels.", "주택 단위 · 생활권 시설 · 공동체 관리의 개선방향."),
+    lead: T("Literature and case review, field visits, map analysis.", "문헌 · 사례 검토, 현장답사, 지도 분석."),
+    analysis: [T("Unit-level housing improvements", "주택 단위 기능 보완"), T("Living-sphere facilities", "생활권 시설 보완"), T("Community management", "공동체 관리 방안"), T("Continues from the Sodam studio project", "「소담마을」 설계와 이어지는 연구")],
+    context: [["Authors", "Jeong Hee-Kyung · Lee Hee-Won · Yoo Hae-Yeon"], ["Date", "2026-05-29"]],
+    analysisImgs: [I("goryeoin-poster", 5992, 9000, "Conference poster", "발표 포스터")], drawings: [],
+    prizes: [T("Excellent Paper Presentation Award, KHA, 2026-05-29", "우수 발표 논문상, (사)한국주거학회, 2026-05-29")],
+    proof: [I("goryeoin-award", 1398, 1962, "Award certificate", "상장")] },
+
+  { id: "neoul", featured: true, cats: ["exhibition"], status: null, year: T("2024", "2024"),
+    title: T("Neoul Elementary School", "너울초등학교"),
+    kind: T("Studio · Sun Moon Architecture Exhibition No. 26", "설계 스튜디오 · 제26회 선문건축전"), thumb: "neoul-p1",
+    prize: T("Excellence Award (school)", "교내 우수작품상"),
+    problem: T("Elementary school design brief.", "초등학교 설계 과제."),
+    resolution: T("A school massed around the 'Neoul' (swell) concept of Admiral Yi Sun-sin.", "바다의 사나이 이순신 장군 「너울」 콘셉트로 구성한 학교."),
+    lead: T("Concept: Admiral Yi Sun-sin, man of the sea, and the swell.", "콘셉트: 바다의 사나이 이순신 장군, 「너울」."),
+    analysis: [T("Site analysis, prologue, concept", "SITE ANALYSIS · PROLOGUE · CONCEPT"), T("Construction plan, perspectives, elevation, section, models", "CONSTRUCTION PLAN · PERSPECTIVE · ELEVATION · SECTION · 모형")],
+    context: [["Date", "2024-09-19"]],
+    drawings: [I("neoul-p1", 2800, 5599, "Site, prologue, concept", "배치 · PROLOGUE · CONCEPT"), I("neoul-p2", 3000, 1289, "Construction plan, perspective, elevation, section, models", "CONSTRUCTION PLAN · 투시도 · 입면 · 단면 · 모형")],
+    prizes: [T("Excellence Award (school), 2024-09-19", "교내 우수작품상, 2024-09-19")], proof: [I("neoul-award", 222, 333, "Certificate (ID masked)", "상장 (학번 가림)")] },
+
+  { id: "paran", compact: true, show: ["paran-slides"], cats: ["exhibition"], year: T("2024", "2024"),
+    title: T("Paran · Onyang Hot Spring Pavilion", "파란 · 온양온천 파빌리온"),
+    kind: T("2024 Sangsang Blue Pavilion Competition", "2024 상상블루 파빌리온 공모전"), thumb: "paran-slides",
+    prize: T("Selected", "입선"),
+    problem: T("A symbol for Onyang rising again.", "다시 솟아오를 온양의 상징."),
+    resolution: T("Hot-spring-vent motif, reclaimed corrugated steel and banners, adjustable wire structure.", "온천공 모티브, 폐건물 주름강판·폐현수막 재사용, 와이어 가변 구조."),
+    lead: T("Rising Onyang: the vent where hot water springs.", "다시 솟아오르는 온양: 온천이 솟는 구멍(온천공)."),
+    analysis: [T("Material: corrugated steel from local derelict buildings, reused banners as shading", "재료: 지역 폐건물 주름강판 외벽 + 폐현수막 차양"), T("Structure: adjustable wire system shaped like biotite crystal", "구조: 단상 흑운모 형상의 와이어 가변 시스템"), T("Environment: open for summer ventilation, closed with thermal walls and water tubes in winter", "환경: 여름엔 열어 통풍, 겨울엔 닫아 축열벽 · 물튜브로 보온")],
+    context: [["Date", "2024-07-24 design presentation"]],
+    analysisImgs: [I("paran-slides", 2156, 640, "Presentation slides", "발표 자료")], drawings: [],
+    prizes: [T("Selected, 2024-07-24", "입선, 2024-07-24")], proof: [I("paran-photo", 274, 158, "Presentation photo", "프리젠테이션 현장 사진")] },
+
+  { id: "atti", compact: true, show: ["atti-v2", "atti-v1"], cats: [], year: T("2024", "2024"),
+    title: T("Attijigi", "아띠지기"),
+    kind: T("2024 Architectural Planning & Design Contest · film", "2024 건축계획 및 설계 경진대회 · 영상"), thumb: "atti-v2",
+    prize: T("Grand Prize", "최우수상"),
+    problem: T("Reading a pet café as architecture.", "반려동물 카페를 건축으로 읽기."),
+    resolution: T("Site visit presented as a short film on space and use.", "답사를 공간 설명 영상으로 발표."),
+    lead: T("Field visit, then film.", "답사 후 영상 발표."),
+    analysis: [T("Pet café site visit explained through film", "반려동물 카페 답사 영상")],
+    context: [["Team", "Jeong Hee-Kyung · Bang Min-So (advisor Lee Hee-Won)"], ["Date", "2024-04-05, Hoseo University"]],
+    analysisImgs: [I("atti-v1", 2756, 1392, "Film stills 1", "영상 장면 1"), I("atti-v2", 2770, 1194, "Film stills 2", "영상 장면 2")], drawings: [],
+    prizes: [T("Grand Prize, AIK Daejeon-Sejong-Chungnam, 2024-04-05", "최우수상, 대한건축학회 대전·세종·충남지회, 2024-04-05")], proof: [I("atti-award", 1779, 2521, "Certificate", "상장")] },
+
+  { id: "symbiosis", compact: true, show: ["symb-p1", "symb-p2"], cats: ["tectonic"], year: T("2023", "2023"),
+    title: T("Symbiosis", "Symbiosis"),
+    kind: T("Studio · live-work house, Haemil-dong, Sejong", "설계 스튜디오 · 세종 해밀동 주거+업무"), thumb: "symb-p1",
+    prize: T("Excellence Award (school)", "교내 우수작품상"),
+    problem: T("Living and working kept apart.", "분리된 주거와 업무."),
+    resolution: T("A live-work house where both share one form.", "주거와 업무가 공생(共生)하는 주택."),
+    lead: T("Concept, site plan, plans, massing diagram, section, elevation, models.", "컨셉 · 배치도 · 평면도 · 매스 다이어그램 · 단면도 · 입면도 · 모형."),
+    analysis: [T("Massing diagram from two volumes to a shared courtyard", "매스 다이어그램")],
+    context: [["Site", "세종 해밀동 · Haemil-dong, Sejong"], ["Year", "2023"]],
+    drawings: [I("symb-p1", 3200, 4266, "Concept, site plan, plans, massing", "컨셉 · 배치도 · 평면도 · 매스"), I("symb-p2", 2416, 1690, "Sections, elevations, models", "단면도 · 입면도 · 모형")],
+    prizes: [T("Excellence Award (school), 2023", "교내 우수작품상, 2023")], proof: [] },
+
+  { id: "bitnarae", compact: true, show: ["bit-model"], cats: [], year: T("2021", "2021"),
+    title: T("Bitnarae · Metaverse Campus Gate", "빛나래 · 메타버스 대학교 정문"),
+    kind: T("2021 Smart Energy City 3D Printing Contest · team of 3", "2021 스마트에너지시티 3D프린팅 창작경진대회 · 3인 팀"), thumb: "bit-model",
+    prize: T("Grand Prize (President's Award)", "최우수상 (총장상)"),
+    problem: T("A gate for a metaverse university.", "메타버스 대학교의 정문."),
+    resolution: T("A stepped gate topped with solar panels, modelled in SketchUp and 3D printed.", "태양광 패널을 얹은 계단형 정문, 스케치업 모델링 후 3D 프린팅."),
+    lead: T("SketchUp model, 3D-printed model, drawings.", "스케치업 모델, 3D프린팅 출력 모형, 도면."),
+    analysis: [],
+    context: [["Team", "Lee Seong-Ha · Jeong Hee-Kyung · Hong Seung-Min"], ["Date", "2021-10-08"], ["Host", "Dongshin University"]],
+    drawings: [I("bit-dwg", 852, 174, "Drawings", "도면"), I("bit-model", 2652, 1798, "SketchUp model", "스케치업 모델"), I("bit-print", 280, 246, "3D-printed model", "3D프린팅 출력 모형")],
+    prizes: [T("Grand Prize (President's Award), 2021-10-08", "최우수상 (총장상), 2021-10-08")], proof: [I("bit-award", 276, 372, "Certificate", "상장")] },
+
+  { id: "bench", compact: true, show: ["bench-panel"], cats: [], year: T("2021", "2021"),
+    title: T("Safety Bench · Shelter", "안전 벤치 · 쉘터"),
+    kind: T("2021 International Safety Design Competition", "2021 국제안전디자인 공모전"), thumb: "bench-panel",
+    prize: T("Special Award", "특별상"),
+    problem: T("Everyday social distancing after COVID-19.", "코로나19 이후 거리두기 일상."),
+    resolution: T("A smart bench and shelter: 'Coexistence and more, more, more'.", "스마트 벤치 · 쉘터 제안, 「Coexistence and more, more, more」."),
+    lead: T("Front, back, left and right elevations with component callouts.", "정면·후면·좌우 입면과 부품 설명."),
+    analysis: [],
+    context: [["Date", "2021-08-13"]],
+    drawings: [], details: [I("bench-panel", 3452, 2170, "Panel with elevations and component callouts", "입면과 부품 설명이 있는 패널")],
+    prizes: [T("Special Award, 2021-08-13", "특별상, 2021-08-13")], proof: [I("bench-award", 280, 372, "Certificate", "상장")] },
+
+  { id: "gosaeng", cats: [], year: T("–", "–"),
+    title: T("Gosaenghaetda · Short film", "고생했다 · 쇼츠"),
+    kind: T("RUCAS shorts contest · posted by CRICA", "RUCAS 쇼츠 공모 · 충남도시건축연구원 CRICA 게시"), thumb: null,
+    prize: T("Excellence Award", "우수상"),
+    problem: T("A short film for the RUCAS contest.", "RUCAS 쇼츠 공모 영상."),
+    resolution: T("One of 2 grand and 8 excellence prizes.", "최우수 2편 · 우수 8편 가운데 우수상."),
+    lead: T("Watch on YouTube.", "유튜브에서 보기."),
+    analysis: [], context: [], drawings: [], prizes: [T("Excellence Award, RUCAS", "우수상, RUCAS")], proof: [],
+    links: [[T("Watch 06_Gosaenghaetda (YouTube)", "06_고생했다 영상 보기 (YouTube)"), "https://youtu.be/mw0TSb-wNgc"]] }
+];
+
+var PRIZES = [
+  ["2026", "교내 우수작품상", "다채로운 문화가 흐르는 소담마을", "선문대학교 건축학전공", "sodam"],
+  ["2026-07-11", "우수상 (진천RISE사업단장상)", "서로 다른 시간대의 삶이 스미다", "2026 생거진천 건축 디자인 캠프", "jincheon"],
+  ["2026", "우수상", "고생했다 (쇼츠)", "RUCAS", "gosaeng"],
+  ["2026-06-24", "표창장 (지역상생 분야)", "보행 환경 개선 및 안전성 강화 제안", "ca:+su QGIS & AI 워크숍", "walk"],
+  ["2026-05-29", "우수 발표 논문상", "고려인 주거환경 연구 (논문)", "(사)한국주거학회", "goryeoin"],
+  ["2026-04-10", "장려상", "Ai를 통한 소담마을", "대한건축학회 대전·세종·충남지회", "sodam"],
+  ["2024-09-19", "교내 우수작품상", "너울초등학교", "선문대학교 건축학전공 (제26회 선문건축전)", "neoul"],
+  ["2024-07-24", "입선", "파란 (파빌리온)", "상상univ. · 2024 상상블루 파빌리온", "paran"],
+  ["2024-04-05", "최우수상", "아띠지기", "대한건축학회 대전·세종·충남지회", "atti"],
+  ["2023", "교내 우수작품상", "Symbiosis", "선문대학교 건축학전공", "symbiosis"],
+  ["2021-12-31", "표창장", "기술교육원 건축정보설계과", "한국산업인력공단", ""],
+  ["2021-10-08", "최우수상 (총장상)", "빛나래", "동신대학교 · 4차 산업혁명 혁신선도대학 사업단", "bitnarae"],
+  ["2021-08-13", "특별상", "안전 벤치 · 쉘터", "창의안전교육문화원", "bench"]
+];
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function L(t) { return t ? '<span class="i18n" lang="en">' + esc(t.en) + '</span><span class="i18n" lang="ko">' + esc(t.ko) + '</span>' : ""; }
+var byId = {}; WORKS.forEach(function (w) { byId[w.id] = w; });
+var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- language ---- */
+function setLang(l) {
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.lang = l === "ko" ? "ko" : "en";
+  $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+  try { localStorage.setItem("hkj-lang", l); } catch (e) {}
+}
+var startLang = "en"; try { startLang = localStorage.getItem("hkj-lang") || "en"; } catch (e) {}
+setLang(startLang);
+$$(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+
+/* ---- contact ---- */
+function toast(msg) {
+  var t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+  (document.querySelector("dialog[open]") || document.body).appendChild(t); setTimeout(function () { t.remove(); }, 2600);
+}
+$$("[data-linkedin]").forEach(function (a) { a.href = CONTACT.linkedin; });
+$("#mailText").textContent = CONTACT.email || "Email: add CONTACT.email";
+$$("[data-copy-email]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    if (!CONTACT.email) { toast("이메일 주소를 아직 넣지 않았습니다 (CONTACT.email)"); return; }
+    var done = function () { toast("Copied: " + CONTACT.email); };
+    try { navigator.clipboard.writeText(CONTACT.email).then(done, function () { selectMail(); }); } catch (e) { selectMail(); }
+  });
+});
+function selectMail() { var r = document.createRange(); r.selectNodeContents($("#mailText")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press Ctrl/Cmd + C"); }
+var pdfModal = $("#pdfModal");
+(function () {
+  [["pdfShort", CONTACT.pdfShort], ["pdfFull", CONTACT.pdfFull]].forEach(function (p) {
+    var a = $("#" + p[0]); if (p[1]) a.href = p[1]; else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); }
+  });
+  $("#pdfNote").textContent = (CONTACT.pdfShort && CONTACT.pdfFull) ? "" : "PDF files not linked yet · add CONTACT.pdfShort / pdfFull";
+})();
+$$("[data-pdf]").forEach(function (b) { b.addEventListener("click", function () { pdfModal.showModal(); }); });
+
+/* ---- selected cards ---- */
+var CROP = {};
+["jincheon-panel","walk-panel","goryeoin-poster","neoul-p1","paran-slides","atti-v2","symb-p1","bit-model","bench-panel","roca-panel","sodam-cover","modular-terrace"].forEach(function (n) { CROP["img/" + n + ".jpg"] = "img/crop-" + n + ".jpg"; });
+function slotHtml(title, field) {
+  return '<div class="slotbox"><b>' + esc(title) + '</b><span class="mono">' + esc(field) + '</span></div>';
+}
+(function () {
+  var html = "";
+  WORKS.filter(function (w) { return w.featured; }).forEach(function (w) {
+    var img = w.drawings[0] || w.analysisImgs[0];
+    html += '<article class="card" data-cats="' + w.cats.join(" ") + '">' +
+      '<div class="card__img">' + (img ? '<img src="' + (CROP[img.src] || img.src) + '" alt="" loading="lazy">' : slotHtml("Image slot", 'WORKS · "' + w.id + '" · drawings[]')) + '</div>' +
+      '<div class="card__body"><div class="card__top"><span class="cap">' + L(w.kind) + '</span>' + (w.status ? '<span class="status">' + L(w.status) + '</span>' : "") + '</div>' +
+      '<h3>' + L(w.title) + '</h3>' +
+      (function () { var r = ''; if (w.role) r += '<div><dt>Role</dt><dd>' + L(w.role) + '</dd></div>'; if (w.tools && w.tools.length) r += '<div><dt>Tools</dt><dd class="chips">' + w.tools.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</dd></div>'; if (w.system) r += '<div><dt>System</dt><dd>' + L(w.system) + '</dd></div>'; return r ? '<dl class="meta">' + r + '</dl>' : ''; })() +
+      '<div class="card__pr"><p><span>PROBLEM</span>' + L(w.problem) + '</p><p><span>RESOLUTION</span>' + L(w.resolution) + '</p></div>' +
+      (w.prizes.length ? '<p class="card__prize">' + L(w.prizes[0]) + (w.prizes.length > 1 ? ' +' + (w.prizes.length - 1) : "") + '</p>' : "") +
+      '<p class="card__open"><span>' + L(T("Open case study", "상세 보기")) + '</span><span aria-hidden="true">→</span></p></div>' +
+      '<button class="card__hit" type="button" data-open="' + w.id + '" aria-label="Open ' + esc(w.title.en) + '"></button></article>';
+  });
+  $("#cards").innerHTML = html;
+
+  var arch = WORKS.filter(function (w) { return !w.featured; }), h2 = "";
+  arch.forEach(function (w) {
+    var th = w.thumb ? '<img src="' + (CROP["img/" + w.thumb + ".jpg"] || ("img/" + w.thumb + ".jpg")) + '" alt="" loading="lazy">' : '<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 64%27%3E%3Crect width=%27100%27 height=%2764%27 fill=%27%23cc2a1e%27/%3E%3Cpath d=%27M42 20 L62 32 L42 44Z%27 fill=%27%23F8F7F4%27/%3E%3C/svg%3E">';
+    h2 += '<li data-cats="' + w.cats.join(" ") + '"><button class="arow" type="button" data-open="' + w.id + '">' + th +
+      '<span class="y">' + L(w.year) + '</span><span class="t">' + L(w.title) + '<small>' + L(w.kind) + '</small></span>' +
+      '<span class="p">' + L(w.prize) + '</span><span class="s">' + L(w.resolution) + '</span><span class="go" aria-hidden="true">→</span></button></li>';
+  });
+  $("#alist").innerHTML = h2;
+  $("#archiveCount").innerHTML = L(T(arch.length + " projects · all awarded", arch.length + "개 프로젝트 · 모두 수상작"));
+})();
+
+$$(".filters button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var f = b.getAttribute("data-filter");
+    $$(".filters button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    $$("#cards .card, #alist li").forEach(function (el) {
+      el.hidden = !(f === "all" || (" " + el.getAttribute("data-cats") + " ").indexOf(" " + f + " ") > -1);
+    });
+  });
+});
+
+/* ---- award board: Fallblatt (signature) ---- */
+(function () {
+  var html = "";
+  PRIZES.forEach(function (p, i) {
+    html += '<li><button type="button" data-idx="' + i + '"><span class="y">' + (p[0].charAt(0) === "-" ? "n/a" : p[0]) + '</span><span><b>' + esc(p[1]) + '</b><span class="w"> · ' + esc(p[2]) + '</span></span></button></li>';
+  });
+  $("#plist").innerHTML = html;
+})();
+function flapSet(el, text, digits) {
+  el.innerHTML = Array.from(text).map(function (c, i) {
+    return c === " " ? '<span class="sp" aria-hidden="true"> </span>' : '<span data-c="' + esc(c) + '" style="animation-delay:' + (i * 20) + 'ms">' + esc(c) + '</span>';
+  }).join("");
+  el.setAttribute("aria-label", text);
+  if (reduce) return;
+  $$("span:not(.sp)", el).forEach(function (s, i) {
+    s.classList.add("go");
+    var real = s.getAttribute("data-c");
+    if (digits && /\d/.test(real)) {
+      var n = 0, t = setInterval(function () { n++; s.textContent = (Math.random() * 10) | 0; if (n > 2 + (i % 4)) { clearInterval(t); s.textContent = real; } }, 45);
+    }
+  });
+}
+var cur = -1;
+function showPrize(i) {
+  if (i === cur) return; cur = i;
+  var p = PRIZES[i];
+  flapSet($("#fYear"), p[0], true); flapSet($("#fPrize"), p[1]); flapSet($("#fWork"), p[2]);
+  $("#fOrg").textContent = p[3];
+  $("#awCount").textContent = (i + 1) + " / " + PRIZES.length; $("#awPrev").disabled = i === 0; $("#awNext").disabled = i === PRIZES.length - 1;
+  var b = $("#fOpen"); b.hidden = !p[4]; b.setAttribute("data-open", p[4]);
+  $$("#plist button").forEach(function (el, k) { el.classList.toggle("is-on", k === i); });
+}
+var boardAct = $("#awards");
+var boardStage = boardAct.querySelector("[data-sc-stage]");
+function boardTravel() { return boardAct.offsetHeight - (boardStage ? boardStage.offsetHeight : innerHeight); }
+function boardP() { var r = boardAct.getBoundingClientRect(), tr = boardTravel(); return tr > 0 ? Math.min(1, Math.max(0, -r.top / tr)) : 0; }
+var ticking = false;
+function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; showPrize(Math.min(PRIZES.length - 1, Math.floor(boardP() * PRIZES.length * 0.999))); }); }
+addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll);
+$("#plist").addEventListener("click", function (e) {
+  var b = e.target.closest("button[data-idx]"); if (!b) return;
+  goPrize(+b.getAttribute("data-idx"));
+});
+function goPrize(i) {
+  i = Math.max(0, Math.min(PRIZES.length - 1, i));
+  var top = boardAct.getBoundingClientRect().top + scrollY, tr = boardTravel();
+  scrollTo({ top: top + tr * (i + 0.5) / PRIZES.length, behavior: reduce ? "auto" : "smooth" }); showPrize(i);
+}
+$("#awPrev").addEventListener("click", function () { goPrize(cur - 1); });
+$("#awNext").addEventListener("click", function () { goPrize(cur + 1); });
+showPrize(0);
+
+
+/* motion: ticker + reveal */
+(function () {
+  var items = PRIZES.slice(0, 8).map(function (p) { return p[1] + " \u00b7 " + p[2]; });
+  var t = document.getElementById("tickerIn");
+  if (t) t.innerHTML = items.concat(items).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  function arm() {
+    $$(".card, .arow, .archive__head, .sec h2").forEach(function (el, i) {
+      if (el.classList.contains("rv")) return;
+      el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el);
+    });
+  }
+  arm(); setTimeout(arm, 400);
+})();
+
+/* ---- case study ---- */
+var sheet = $("#sheet"), zoom = $("#zoom"), zoomImg = $("#zoomImg");
+function slot(title, code, hint) { return ''; var _unused = '<div class="slot"><b>' + esc(title) + '</b><span>' + esc(hint || "") + '</span><code>' + esc(code) + '</code></div>'; }
+function fig(im) { return '<figure class="fig ' + (im.h > im.w * 1.15 ? 'fig--p' : 'fig--l') + '"><button type="button" data-zoom="' + im.src + '" style="padding:0;border:1px solid var(--line);background:var(--white);cursor:zoom-in;justify-self:start;width:100%;max-width:min(100%,' + Math.max(im.w * 2.5, 360) + 'px)"><img src="' + im.src + '" width="' + im.w + '" height="' + im.h + '" alt="' + esc(im.label.en) + '" loading="lazy" style="width:auto;max-width:100%;height:auto"></button><figcaption>' + L(im.label) + ' · ' + im.w + '×' + im.h + ' px</figcaption></figure>'; }
+function step(n, en, ko, den, dko, body) {
+  if (!body) return '';
+  return '<section class="step" id="cs-' + n + '"><div class="step__label"><span class="no">0' + n + '</span><h3>' + L(T(en, ko)) + '</h3><p>' + L(T(den, dko)) + '</p></div><div class="step__body">' + body + '</div></section>';
+}
+function viewerHtml(w) {
+  var d = w.drawings;
+  if (!d.length) return ''; slot("Orthographic drawings slot", 'WORKS · "' + w.id + '" · drawings: [{ src, w, h, label, layers }]', "Plans, sections, elevations as SVG or high-res PNG. Zoom, pan and layer toggles switch on automatically.");
+  return '<div class="viewer" data-viewer="' + w.id + '"><div class="viewer__bar"><div class="viewer__tabs">' +
+    d.map(function (x, i) { return '<button type="button" data-sheet="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(x.label.en.split(",")[0]) + '</button>'; }).join("") +
+    '</div><div class="viewer__layers"><span class="cap">Layers</span><button type="button" data-layer="structure" aria-pressed="false">Structure</button><button type="button" data-layer="circulation" aria-pressed="false">Circulation</button></div>' +
+    '<div class="viewer__tools"><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="fit">Fit</button><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="full">1:1</button></div></div>' +
+    '<div class="viewer__stage"><div class="viewer__canvas"></div></div><div class="viewer__foot"><span class="vlabel"></span><span>' + L(T("Drag to pan · wheel or +/− to zoom", "드래그로 이동 · 휠 또는 +/−로 확대")) + '</span></div></div>';
+}
+function renderCompact(w) {
+  var ims = (w.analysisImgs || []).concat(w.drawings || [], w.details || []);
+  function pickBy(n) { return ims.filter(function (x) { return x.src === "img/" + n + ".jpg"; })[0]; }
+  var sel = w.show.map(pickBy).filter(Boolean);
+  return '<div class="wrap compact"><header class="cs__head"><p class="cap">' + L(w.kind) + '</p><h2 id="csTitle">' + L(w.title) + '</h2><p class="sub">' + L(w.resolution) + '</p>' +
+    (w.prizes && w.prizes.length ? w.prizes.map(function (p) { return '<div class="prize" style="margin-top:var(--s-4)"><span class="cap" style="color:var(--paper)">Award</span><b>' + L(p) + '</b></div>'; }).join("") : "") + '</header>' +
+    '<div class="figs compact__figs">' + sel.map(fig).join("") + '</div>' +
+    (w.proof && w.proof.length ? '<div class="proof" style="margin-top:var(--s-6)">' + w.proof.map(function (p) { return '<figure><button type="button" data-zoom="' + p.src + '"><img src="' + p.src + '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.label.en) + '" loading="lazy"></button><figcaption>' + L(p.label) + '</figcaption></figure>'; }).join("") + '</div>' : "") +
+    '<div style="height:96px"></div></div>';
+}
+var ZOOMS = {"museum": [["zoom-museum-1", 2000, 762], ["zoom-museum-2", 881, 1122], ["zoom-museum-3", 1125, 1077], ["zoom-museum-4", 1406, 1425]], "sodam": [["zoom-sodam-1", 2000, 1173], ["zoom-sodam-2", 2000, 852], ["zoom-sodam-3", 1043, 2400]], "modular": [["zoom-modular-1", 2000, 875], ["zoom-modular-2", 2000, 1667], ["zoom-modular-3", 911, 1845], ["zoom-modular-4", 2000, 481]], "jincheon": [["zoom-jincheon-1", 1527, 1469], ["zoom-jincheon-2", 1424, 389], ["zoom-jincheon-3", 1939, 504], ["zoom-jincheon-4", 1939, 828]], "walk": [["zoom-walk-1", 1840, 550], ["zoom-walk-2", 1840, 596], ["zoom-walk-3", 1507, 876], ["zoom-walk-4", 1601, 1823]], "goryeoin": [["zoom-goryeoin-1", 2000, 876], ["zoom-goryeoin-2", 2000, 1377], ["zoom-goryeoin-3", 2000, 1486], ["zoom-goryeoin-4", 2000, 1616]], "neoul": [["zoom-neoul-1", 2000, 845], ["zoom-neoul-2", 904, 1632], ["zoom-neoul-3", 992, 888], ["zoom-neoul-4", 2000, 469]], "paran": [["zoom-paran-1", 810, 608], ["zoom-paran-2", 810, 608], ["zoom-paran-3", 810, 608]], "atti": [["zoom-atti-1", 1512, 1134], ["zoom-atti-2", 1512, 1134], ["zoom-atti-3", 1378, 1033]], "symbiosis": [["zoom-symbiosis-1", 2000, 822], ["zoom-symbiosis-2", 1393, 2085], ["zoom-symbiosis-3", 1823, 1667], ["zoom-symbiosis-4", 2000, 803]], "bitnarae": [["zoom-bitnarae-1", 1326, 994], ["zoom-bitnarae-2", 220, 165], ["zoom-bitnarae-3", 220, 165]], "bench": [["zoom-bench-1", 2000, 2168], ["zoom-bench-2", 1519, 2170]]};
+function zoomImgs(id, a, b) { return (ZOOMS[id] || []).slice(a, b).map(function (z, i) { return { src: "img/" + z[0] + ".jpg", w: z[1], h: z[2], label: T("Close-up " + (a + i + 1), "확대 상세 " + (a + i + 1)) }; }); }
+function render(w) {
+  var meta = [["Role", w.role ? L(w.role) : (w.team ? esc(w.team) : "–")], ["Period", L(w.kind)], ["Tools", w.tools ? esc(w.tools.join(" · ")) : "–"], ["Scale / System", w.system ? L(w.system) : "–"]];
+  var h = '<div class="wrap"><header class="cs__head"><p class="cap">' + L(w.kind) + (w.status ? ' · ' + L(w.status) : "") + '</p><h2 id="csTitle">' + L(w.title) + '</h2><p class="sub">' + L(w.lead) + '</p>' +
+    '<dl class="csmeta">' + meta.map(function (m) { return '<div><dt class="cap">' + m[0] + '</dt><dd>' + m[1] + '</dd></div>'; }).join("") + '</dl></header>';
+
+  var c1 = '<p class="lead">' + L(w.problem) + '</p>' +
+    (w.context && w.context.length ? '<dl class="kv">' + w.context.map(function (k) { return '<div><dt class="cap">' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join("") + '</dl>' : "") +
+    (w.prizes && w.prizes.length ? w.prizes.map(function (p) { return '<div class="prize"><span class="cap" style="color:var(--paper)">Award</span><b>' + L(p) + '</b></div>'; }).join("") : "") +
+    (w.links && w.links.length ? '<div class="links">' + w.links.map(function (l) { return '<a class="btn" href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + L(l[0]) + ' ↗</a>'; }).join("") + '</div>' : "");
+  h += step(1, "Context & Problem", "맥락과 문제", "Site, brief and the problem.", "대지, 과제, 문제 정의.", c1);
+
+  var a = (w.analysis || []), ai = (w.analysisImgs || []);
+  var c2 = '<p class="lead">' + L(w.resolution) + '</p>' + (a.length ? '<ul class="pts">' + a.map(function (p) { return '<li>' + L(p) + '</li>'; }).join("") + '</ul>' : "") +
+    (function () { var im = ai.length ? ai : zoomImgs(w.id, 0, 2); return im.length ? '<div class="figs">' + im.map(fig).join("") + '</div>' : ""; })();
+  h += step(2, "Research & Analytical Diagram", "조사와 분석 다이어그램", "How the problem was read.", "문제를 읽은 방법.", c2);
+
+  if (!w.drawings.length) w.drawings = ai.concat(w.details || []);
+  if (!w.drawings.length) w.drawings = zoomImgs(w.id, 0, 4);
+  h += step(3, "Orthographic Drawings", "정투상 도면", "Plans, sections, elevations. Zoom, pan, layers.", "평·입·단면. 확대, 이동, 레이어.", viewerHtml(w));
+
+  var d = (w.details || []); if (!d.length) d = zoomImgs(w.id, ai.length ? 0 : 2, 4);
+  var c4 = d.length ? '<div class="figs">' + d.map(fig).join("") + '</div>' : "";
+  if (w.compare) c4 += '<div class="ba" style="--x:50%"><img src="' + w.compare.before + '" alt="Before"><div class="ba__after"><img src="' + w.compare.after + '" alt="After"></div><div class="ba__line"></div><input type="range" min="0" max="100" value="50" aria-label="Before and after"></div>';
+  h += step(4, "Construction Detail", "구축 상세", "Joints, materials, before and after.", "접합부, 재료, 개선 전후.", c4);
+
+  if (w.proof && w.proof.length) h += '<section class="step"><div class="step__label"><span class="no">+</span><h3>' + L(T("Evidence", "증빙")) + '</h3></div><div class="step__body"><div class="proof">' + w.proof.map(function (p) { return '<figure><button type="button" data-zoom="' + p.src + '"><img src="' + p.src + '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.label.en) + '" loading="lazy"></button><figcaption>' + L(p.label) + '</figcaption></figure>'; }).join("") + '</div></div></section>';
+  return h + '<div style="height:96px"></div></div>';
+}
+
+/* drawing viewer: zoom / pan / layers */
+function mountViewer(root, w) {
+  if (!root) return;
+  var stage = $(".viewer__stage", root), canvas = $(".viewer__canvas", root), label = $(".vlabel", root);
+  var s = 1, x = 0, y = 0, cur = null;
+  function apply() { canvas.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; }
+  function fit() { var W = stage.clientWidth, H = stage.clientHeight; s = Math.min(W / cur.w, H / cur.h, 1); x = (W - cur.w * s) / 2; y = (H - cur.h * s) / 2; apply(); }
+  function zoomAt(f, cx, cy) { var ns = Math.max(0.1, Math.min(4, s * f)); x = cx - (cx - x) * (ns / s); y = cy - (cy - y) * (ns / s); s = ns; apply(); }
+  function load(i) {
+    cur = w.drawings[i];
+    var ly = cur.layers || {};
+    canvas.innerHTML = '<img src="' + cur.src + '" width="' + cur.w + '" height="' + cur.h + '" alt="' + esc(cur.label.en) + '" style="width:' + cur.w + 'px;height:' + cur.h + 'px">' +
+      Object.keys(ly).map(function (k) { return '<img class="layer" data-l="' + k + '" src="' + ly[k] + '" alt="" hidden>'; }).join("");
+    canvas.style.width = cur.w + "px"; canvas.style.height = cur.h + "px";
+    label.innerHTML = L(cur.label);
+    $$("[data-sheet]", root).forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-sheet") === i)); });
+    $$("[data-layer]", root).forEach(function (b) {
+      var has = !!ly[b.getAttribute("data-layer")]; b.disabled = !has; b.setAttribute("aria-pressed", "false");
+      b.title = has ? "" : "Add drawings[].layers." + b.getAttribute("data-layer") + " (transparent SVG)";
+    });
+    fit();
+  }
+  root.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-sheet")) load(+b.getAttribute("data-sheet"));
+    var z = b.getAttribute("data-z"), W = stage.clientWidth / 2, H = stage.clientHeight / 2;
+    if (z === "in") zoomAt(1.4, W, H); if (z === "out") zoomAt(1 / 1.4, W, H); if (z === "fit") fit();
+    if (z === "full") { s = 1; x = W - cur.w / 2; y = H - cur.h / 2; apply(); }
+    if (b.hasAttribute("data-layer") && !b.disabled) {
+      var on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on));
+      var l = $('.layer[data-l="' + b.getAttribute("data-layer") + '"]', canvas); if (l) l.hidden = !on;
+    }
+  });
+  stage.addEventListener("wheel", function (e) { e.preventDefault(); var r = stage.getBoundingClientRect(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  var pts = {}, last = null, pinch = 0;
+  stage.addEventListener("pointerdown", function (e) { stage.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY]; stage.classList.add("drag"); last = [e.clientX, e.clientY]; });
+  stage.addEventListener("pointermove", function (e) {
+    if (!pts[e.pointerId]) return; pts[e.pointerId] = [e.clientX, e.clientY];
+    var ids = Object.keys(pts);
+    if (ids.length === 2) {
+      var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = stage.getBoundingClientRect();
+      if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pinch = d; return;
+    }
+    x += e.clientX - last[0]; y += e.clientY - last[1]; last = [e.clientX, e.clientY]; apply();
+  });
+  function up(e) { delete pts[e.pointerId]; pinch = 0; var k = Object.keys(pts); if (!k.length) stage.classList.remove("drag"); else last = pts[k[0]]; }
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  load(0);
+}
+
+function openWork(id, fromHash) {
+  var w = byId[id]; if (!w) return;
+  $("#sheetBody").innerHTML = w.compact ? renderCompact(w) : render(w);
+  $(".sheet__steps").style.visibility = w.compact ? "hidden" : "";
+  $$(".sheet__steps a").forEach(function (a) { a.hidden = !$(a.getAttribute("href"), sheet); });
+  $$("#sheetBody .step .no").forEach(function (n, i) { if (/^0\d$/.test(n.textContent)) n.textContent = "0" + (i + 1); });
+  closeZoom();
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+  mountViewer($("[data-viewer]", sheet), w);
+  $$(".ba input", sheet).forEach(function (r) { r.addEventListener("input", function () { r.parentNode.style.setProperty("--x", r.value + "%"); }); });
+  if (!fromHash) { try { history.replaceState(null, "", "#w-" + id); } catch (e) {} }
+}
+sheet.addEventListener("close", function () { if (/^#w-/.test(location.hash)) { try { history.replaceState(null, "", location.href.split("#")[0]); } catch (e) {} } });
+$("#sheetClose").addEventListener("click", function () { sheet.close(); });
+$$(".sheet__steps a").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var t = $(a.getAttribute("href"), sheet); if (t) t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }); });
+sheet.addEventListener("click", function (e) {
+  var z = e.target.closest("[data-zoom]");
+  if (z) { zoomImg.src = z.getAttribute("data-zoom"); zoom.hidden = false; $("#zoomClose").focus(); }
+});
+function closeZoom() { zoom.hidden = true; zoom.classList.remove("full"); zoomImg.removeAttribute("src"); }
+zoom.addEventListener("click", function (e) { if (e.target === zoomImg) { zoom.classList.toggle("full"); return; } closeZoom(); });
+sheet.addEventListener("cancel", function (e) { if (!zoom.hidden) { e.preventDefault(); closeZoom(); } });
+document.addEventListener("click", function (e) {
+  var o = e.target.closest("[data-open]"); if (!o) return;
+  var id = o.getAttribute("data-open"); if (id) openWork(id);
+});
+function fromHash() { var m = location.hash.match(/^#w-([a-z]+)$/); if (m) openWork(m[1], true); }
+addEventListener("hashchange", fromHash);
+</script>
+<script src="scrollcraft.js"></script>
+<script>
+ScrollCraft.mount(document.body);
+fromHash();
+onScroll();
+</script>
+
+</body></html>
+<!-- v7: cropped covers, larger figures -->
+<!-- v8: jincheon original, compact small projects -->
+<!-- v9 -->
+<!-- v10 -->
+<!-- v13 -->
+<!-- v14 -->
+<!-- v15 -->
+<!-- v16 -->
+<!-- v17 -->
+<!-- v18 -->
