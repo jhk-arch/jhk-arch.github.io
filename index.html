@@ -420,6 +420,44 @@ html[data-lang="en"] .i18n[lang="ko"] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .hero h1, .hero h1 em, .ticker__in { animation: none; } .hero h1 em { background-size: 100% .14em; } .card, .card__img img, .arow img, .fig img { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .flap span.go { animation: none; } }
 @media (max-width: 700px) { .filters { flex-wrap: nowrap; overflow-x: auto; width: 100%; } .filters button { white-space: nowrap; } }
+
+/*TYPE*/
+/* 1 · top space */
+.hero__in { padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + var(--s-10)); }
+@media (max-width: 700px) { .hero__in { padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + var(--s-8)); } }
+/* 2 · weights: small text at least Medium, mid-size text at least Regular */
+body { font-weight: 400; }
+.cap, .mono, .hero__who span, .meta dt, .chip, .status, .rtype, .card__pr p span, .card__pr, .arow .y, .arow .k, .arow .t small,
+.rtable th, .rtable .ttl small, .cvlist dd small, .road b, .contact__mail, .fig figcaption, .slot code, .viewer button, .viewer__foot,
+.sheet__steps a, .plist .y, .lang button, .lv .lvl, .summary dd, .csmeta dd, .card h3 small { font-weight: 500; }
+.hero__sub, .card__pr p, .step__body, .step__body p, .step__body li, .cs p, .cs li { font-weight: 400; }
+.step__body .lead { font-weight: 500; }
+.meta dt, .status, .rtype, .card__pr p span { font-size: 0.75rem; }
+.chip { font-size: 0.8125rem; }
+/* 3 · underline sits below the glyphs: more line space on the underlined line */
+.hero h1 { line-height: 1.22; padding-bottom: .06em; }
+html[data-lang="ko"] .hero h1 { line-height: 1.4; }
+.hero h1 em { padding-bottom: .16em; background-position: 0 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; background-size: 0 .11em; }
+@media (prefers-reduced-motion: reduce) { .hero h1 em { background-size: 100% .11em; } }
+/* 4 · looser line spacing and breaks at meaning units */
+body { line-height: 1.75; }
+html[data-lang="ko"] body { line-height: 1.85; }
+.hero__sub { line-height: 1.8; text-wrap: balance; }
+.card__pr { line-height: 1.75; gap: 8px; }
+.meta div, .summary dd, .csmeta dd { line-height: 1.65; }
+.card h3 { line-height: 1.3; }
+.sec__head h2, .cs__head h2, .cv h2, .board-act__title h2 { line-height: 1.2; }
+.step__body .lead { line-height: 1.7; }
+.step__body p, .step__body li, .cs p, .cs li, .arow .t, .rtable .ttl { line-height: 1.75; }
+html[data-lang="ko"] p, html[data-lang="ko"] li, html[data-lang="ko"] dd, html[data-lang="ko"] h1, html[data-lang="ko"] h2, html[data-lang="ko"] h3,
+html[data-lang="ko"] .badge, html[data-lang="ko"] .chip { word-break: keep-all; overflow-wrap: break-word; }
+h1, h2, h3, .badge, .card__open, .card__prize { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+.card__pr p { text-wrap: pretty; }
+/* 5 · small paired text: colour the upper line, keep the weight */
+.summary dt, .meta dt, .csmeta dt { color: var(--red-d); }
+.summary dt { margin-bottom: 6px; }
+.summary > div { padding-top: var(--s-4); padding-bottom: var(--s-4); }
 </style>
 
 <span data-sc-progress></span>
@@ -1213,4 +1251,4 @@ onScroll();
 <!-- v15 -->
 <!-- v16 -->
 <!-- v17 -->
-<!-- v18 -->
+<!-- v18 --><!-- v20 type -->
