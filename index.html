@@ -479,6 +479,20 @@ p, li, dd { text-wrap: pretty; }
 .status { border: 0; padding: 0; }
 .capgrid { border-left: 0; border-top: 0; gap: var(--s-6) var(--s-7); }
 .capgrid > div { border: 0; border-top: 2px solid var(--ink); background: none; padding: var(--s-4) 0 0; }
+/*V31*/
+/* no single-phrase emphasis in the title */
+.hero h1 em { color: inherit; background: none; animation: none; padding-bottom: 0; }
+/* fewer boxes: fact strips, project cards, licences */
+.summary, .csmeta { column-gap: var(--s-5); }
+.csmeta > div { border-bottom: 0; }
+.summary > div, .csmeta > div { border-left: 0; border-right: 0; padding-left: 0; padding-right: 0; }
+.summary > div + div, .csmeta > div + div { border-left: 0; padding-left: 0; }
+.card { background: none; border: 0; }
+.card:hover { transform: none; box-shadow: none; }
+.card__img { border: 1px solid var(--line); }
+.card__body { padding-inline: 0; }
+.cert { border: 0; border-left: 4px solid var(--red); background: none; padding-block: 2px; }
+.cert--g { border-left-color: var(--ink); }
 </style>
 
 <span data-sc-progress></span>
@@ -710,14 +724,14 @@ p, li, dd { text-wrap: pretty; }
           </div>
         </div>
         <div class="contact" data-sc-in>
-          <p class="cap">Contact</p>
+          
           <a class="btn" data-linkedin href="#" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
           <button class="btn" type="button" data-copy-email><span class="i18n" lang="en">Copy email</span><span class="i18n" lang="ko">이메일 복사</span> <span aria-hidden="true">⧉</span></button>
           <p class="contact__mail" id="mailText"></p>
           <button class="btn btn--red" type="button" data-pdf><span class="i18n" lang="en">PDF portfolio</span><span class="i18n" lang="ko">PDF 포트폴리오</span> <span aria-hidden="true">↓</span></button>
         </div>
       </div>
-      <div class="wrap colophon"><span>Hee-Kyung Jeong · 정희경</span><span><span class="i18n" lang="en">Updated 2026-11-28 · dates in ISO 8601</span><span class="i18n" lang="ko">최종 수정 2026-11-28 · 날짜 ISO 8601</span></span></div>
+      <div class="wrap colophon"><span>Hee-Kyung Jeong · 정희경</span><span><span class="i18n" lang="en">Updated 2026-12-08 · dates in ISO 8601</span><span class="i18n" lang="ko">최종 수정 2026-12-08 · 날짜 ISO 8601</span></span></div>
     </div>
   </section>
 </main>
@@ -1136,7 +1150,7 @@ function renderCompact(w) {
   var ims = (w.analysisImgs || []).concat(w.drawings || [], w.details || []);
   function pickBy(n) { return ims.filter(function (x) { return x.src === "img/" + n + ".jpg"; })[0]; }
   var sel = w.show.map(pickBy).filter(Boolean);
-  return '<div class="wrap compact"><header class="cs__head"><p class="cap">' + L(w.kind) + '</p><h2 id="csTitle">' + L(w.title) + '</h2><p class="sub">' + L(w.resolution) + '</p>' +
+  return '<div class="wrap compact"><header class="cs__head"><h2 id="csTitle">' + L(w.title) + '</h2><p class="sub">' + L(w.resolution) + '</p><p class="cap">' + L(w.kind) + '</p>' +
     (w.prizes && w.prizes.length ? w.prizes.map(function (p) { return '<div class="prize" style="margin-top:var(--s-4)"><span class="cap" style="color:var(--paper)">Award</span><b>' + L(p) + '</b></div>'; }).join("") : "") + '</header>' +
     '<div class="figs compact__figs">' + sel.map(fig).join("") + '</div>' +
     (w.proof && w.proof.length ? '<div class="proof" style="margin-top:var(--s-6)">' + w.proof.map(function (p) { return '<figure><button type="button" data-zoom="' + p.src + '"><img src="' + p.src + '" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.label.en) + '" loading="lazy"></button><figcaption>' + L(p.label) + '</figcaption></figure>'; }).join("") + '</div>' : "") +
@@ -1145,8 +1159,8 @@ function renderCompact(w) {
 var ZOOMS = {"museum": [["zoom-museum-1", 2000, 762], ["zoom-museum-2", 881, 1122], ["zoom-museum-3", 1125, 1077], ["zoom-museum-4", 1406, 1425]], "sodam": [["zoom-sodam-1", 2000, 1173], ["zoom-sodam-2", 2000, 852], ["zoom-sodam-3", 1043, 2400]], "modular": [["zoom-modular-1", 2000, 1245], ["zoom-modular-2", 2000, 1673], ["zoom-modular-3", 974, 1645], ["zoom-modular-4", 2000, 858]], "jincheon": [["zoom-jincheon-1", 1527, 1469], ["zoom-jincheon-2", 1424, 389], ["zoom-jincheon-3", 1939, 504], ["zoom-jincheon-4", 1939, 828]], "walk": [["zoom-walk-1", 1840, 550], ["zoom-walk-2", 1840, 596], ["zoom-walk-3", 1507, 876], ["zoom-walk-4", 1601, 1823]], "goryeoin": [["zoom-goryeoin-1", 2000, 876], ["zoom-goryeoin-2", 2000, 1377], ["zoom-goryeoin-3", 2000, 1486], ["zoom-goryeoin-4", 2000, 1616]], "neoul": [["zoom-neoul-1", 2000, 845], ["zoom-neoul-2", 904, 1632], ["zoom-neoul-3", 992, 888], ["zoom-neoul-4", 2000, 469]], "paran": [["zoom-paran-1", 810, 608], ["zoom-paran-2", 810, 608], ["zoom-paran-3", 810, 608]], "atti": [["zoom-atti-1", 1512, 1134], ["zoom-atti-2", 1512, 1134], ["zoom-atti-3", 1378, 1033]], "symbiosis": [["zoom-symbiosis-1", 2000, 822], ["zoom-symbiosis-2", 1393, 2085], ["zoom-symbiosis-3", 1823, 1667], ["zoom-symbiosis-4", 2000, 803]], "bitnarae": [["zoom-bitnarae-1", 1326, 994], ["zoom-bitnarae-2", 220, 165], ["zoom-bitnarae-3", 220, 165]], "bench": [["zoom-bench-1", 2000, 2168], ["zoom-bench-2", 1519, 2170]]};
 function zoomImgs(id, a, b) { return (ZOOMS[id] || []).slice(a, b).map(function (z, i) { return { src: "img/" + z[0] + ".jpg", w: z[1], h: z[2], label: T("Close-up " + (a + i + 1), "확대 상세 " + (a + i + 1)) }; }); }
 function render(w) {
-  var meta = [["Role", w.role ? L(w.role) : (w.team ? esc(w.team) : "–")], ["Period", L(w.kind)], ["Tools", w.tools ? esc(w.tools.join(" · ")) : "–"], ["Scale / System", w.system ? L(w.system) : "–"]];
-  var h = '<div class="wrap"><header class="cs__head"><p class="cap">' + L(w.kind) + (w.status ? ' · ' + L(w.status) : "") + '</p><h2 id="csTitle">' + L(w.title) + '</h2><p class="sub">' + L(w.lead) + '</p>' +
+  var meta = [["Role", w.role ? L(w.role) : (w.team ? esc(w.team) : "–")], ["Period", L(w.kind) + (w.status ? ' · ' + L(w.status) : "")], ["Tools", w.tools ? esc(w.tools.join(" · ")) : "–"], ["Scale / System", w.system ? L(w.system) : "–"]];
+  var h = '<div class="wrap"><header class="cs__head"><h2 id="csTitle">' + L(w.title) + '</h2><p class="sub">' + L(w.lead) + '</p>' +
     '<dl class="csmeta">' + meta.map(function (m) { return '<div><dt class="cap">' + m[0] + '</dt><dd>' + m[1] + '</dd></div>'; }).join("") + '</dl></header>';
 
   var c1 = '<p class="lead">' + L(w.problem) + '</p>' +
