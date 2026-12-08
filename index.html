@@ -171,7 +171,7 @@ html[data-lang="en"] .i18n[lang="ko"] { display: none !important; }
 .card__prize { font-size: var(--t-14); font-weight: 700; color: var(--red-d); }
 .card__hit { position: absolute; inset: 0; z-index: 2; border: 0; background: none; cursor: pointer; }
 .card__open { margin-top: auto; font-size: var(--t-14); font-weight: 700; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--s-3); }
-.card__open span:last-child { color: var(--red); }
+.card__open > span:last-child { color: var(--red); }
 .status { font-family: var(--f-mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--red); color: var(--red-d); padding: 1px 6px; white-space: nowrap; }
 @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
@@ -458,6 +458,19 @@ p, li, dd { text-wrap: pretty; }
 .summary dt, .meta dt, .csmeta dt { color: var(--red-d); }
 .summary dt { margin-bottom: 6px; }
 .summary > div { padding-top: var(--s-4); padding-bottom: var(--s-4); }
+/* 6 · keep phrases together; a phrase wraps inside only when it is wider than the line */
+.kp { display: inline-block; }
+@media (max-width: 700px) { .hero__sub .kp { display: inline; } }
+/* 7 · work cards: solo badge, boxed Problem / Resolution labels, circled arrow */
+.card__top { align-items: center; }
+.card__top .cap { font-family: var(--f-text); font-size: var(--t-14); text-transform: none; letter-spacing: 0; }
+.card__solo { background: var(--red-d); color: var(--paper); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; padding: 0 8px; flex: none; }
+.card__solo + .cap { margin-left: auto; text-align: right; }
+.card__pr { gap: 16px; font-family: var(--f-text); }
+.card__pr p span { font-family: var(--f-text); font-size: var(--t-14); letter-spacing: 0; color: var(--red-d); margin-right: 0; }
+.card__pr p > span:first-child { display: inline-block; font-size: 0.75rem; letter-spacing: 0.04em; font-weight: 700; color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); padding: 0 6px; margin-right: 10px; line-height: 1.7; }
+.card__open { align-items: center; }
+.card__open > span:last-child { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--red); border-radius: 50%; line-height: 1; }
 </style>
 
 <span data-sc-progress></span>
@@ -502,8 +515,8 @@ p, li, dd { text-wrap: pretty; }
       <div class="hero__in">
         <div class="wrap">
           <p class="hero__who"><span class="cap">Architecture Portfolio</span></p>
-          <h1><span class="i18n" lang="en"><em>Art &amp; Exhibition Spaces</em>, Old Downtown Regeneration, and Tectonic Architecture</span><span class="i18n" lang="ko"><em>미술·전시 공간</em>, 원도심 재생, 그리고 구축의 건축</span></h1>
-          <p class="hero__sub"><span class="i18n" lang="en">B.Arch candidate (5-year program) at Sun Moon University, expected graduation Dec 2027, focusing on adaptive reuse in old downtowns, exhibition spatial sequences, and modular timber-concrete construction.</span><span class="i18n" lang="ko">선문대학교 5년제 건축학 학사 과정(2027년 12월 졸업 예정). 원도심 유휴공간의 용도 전환, 전시 공간의 동선 시퀀스, 목구조·콘크리트 모듈러 구축을 다룹니다.</span></p>
+          <h1><span class="i18n" lang="en"><em>Art &amp; Exhibition Spaces</em>, <span class="kp">Old Downtown Regeneration,</span> <span class="kp">and Tectonic Architecture</span></span><span class="i18n" lang="ko"><em>미술·전시 공간</em>, <span class="kp">원도심 재생,</span> <span class="kp">그리고 구축의 건축</span></span></h1>
+          <p class="hero__sub"><span class="i18n" lang="en"><span class="kp">B.Arch candidate (5-year program)</span> <span class="kp">at Sun Moon University,</span> <span class="kp">expected graduation Dec 2027,</span> <span class="kp">focusing on adaptive reuse in old downtowns,</span> <span class="kp">exhibition spatial sequences,</span> <span class="kp">and modular timber-concrete construction.</span></span><span class="i18n" lang="ko"><span class="kp">선문대학교 5년제 건축학 학사 과정(2027년 12월 졸업 예정).</span> <span class="kp">원도심 유휴공간의 용도 전환,</span> <span class="kp">전시 공간의 동선 시퀀스,</span> <span <span style="white-space:nowrap">class="kp">목구조·콘크리트</span> 모듈러 구축을 다룹니다.</span></span></p>
           <ul class="badges">
             <li class="badge"><span class="i18n" lang="en">5-Year B.Arch Candidate</span><span class="i18n" lang="ko">5년제 건축학 학사 과정</span></li>
             <li class="badge"><span class="i18n" lang="en">KHA Paper Award 2026</span><span class="i18n" lang="ko">한국주거학회 우수 발표 논문상</span></li>
@@ -750,8 +763,8 @@ function T(en, ko) { return { en: en, ko: ko }; }
 function I(name, w, h, en, ko) { return { src: "img/" + name + ".jpg", w: w, h: h, label: T(en, ko || en) }; }
 
 var WORKS = [
-  { id: "museum", featured: true, cats: ["exhibition"], status: null,
-    title: T("Art Museum · ROCA, Roots of Chungnam Arts", "미술관 · ROCA, Roots of Chungnam Arts"),
+  { id: "museum", solo: true, featured: true, cats: ["exhibition"], status: null,
+    title: T("Art Museum · ROCA, Roots of Chungnam Arts", "미술관 · ROCA, Roots of Chungnam Arts"),
     kind: T("3rd Year Studio, 2nd Semester", "3학년 2학기 설계 스튜디오"),
     year: T("3rd Year", "3학년"),
     role: T("Sole Designer (100% individual work)", "단독 설계 (100% 개인 작업)"),
@@ -769,7 +782,7 @@ var WORKS = [
     details: [], compare: null, prizes: [], proof: [], links: [] },
 
   { id: "sodam", featured: true, cats: ["urban"], status: null,
-    title: T("Urban Regeneration · Siktak Sodam", "원도심 재생 · 다채로운 문화가 흐르는 소담마을"),
+    title: T("Urban Regeneration · Siktak Sodam", "원도심 재생 · 다채로운 문화가 흐르는 소담마을"),
     kind: T("Team project · Lee Yu-Jin, Jeong Hee-Kyung", "팀 프로젝트 · 이유진, 정희경"),
     year: T("Studio", "스튜디오"),
     role: T("Quantitative & statistical research, field investigation, drawings, diagrams, technical detailing", "통계·정량 조사, 현장 조사, 도면, 다이어그램, 디테일"),
@@ -790,8 +803,8 @@ var WORKS = [
     links: [[T("Online exhibition panels", "선문건축전 온라인 전시"), "https://casu.sunmoon.ac.kr/bbs/exh_view.php?wr_id=841&cc_code=6020"]] },
 
   { id: "modular", featured: true, cats: ["tectonic"], status: T("Final design", "최종안"),
-    title: T("Modular Housing · Breathing Between Margins of Time", "모듈러 공동주택 · 시간의 여백 사이에서 삶이 숨쉰다"),
-    kind: T("4th Year Studio · final design", "4학년 설계 스튜디오 · 최종안"),
+    title: T("Modular Housing · Breathing Between Margins of Time", "모듈러 공동주택 · 시간의 여백 사이에서 삶이 숨쉰다"),
+    kind: T("4th Year Studio", "4학년 설계 스튜디오"),
     year: T("4th Year", "4학년"),
     role: T("Modular structural grid & spatial system design", "모듈러 구조 그리드 · 공간 시스템 설계"),
     tools: ["Revit", "AutoCAD", "SketchUp", "Enscape", "Illustrator"],
@@ -996,7 +1009,7 @@ function slotHtml(title, field) {
     var img = w.drawings[0] || w.analysisImgs[0];
     html += '<article class="card" data-cats="' + w.cats.join(" ") + '">' +
       '<div class="card__img">' + (img ? '<img src="' + (CROP[img.src] || img.src) + '" alt="" loading="lazy">' : slotHtml("Image slot", 'WORKS · "' + w.id + '" · drawings[]')) + '</div>' +
-      '<div class="card__body"><div class="card__top"><span class="cap">' + L(w.kind) + '</span>' + (w.status ? '<span class="status">' + L(w.status) + '</span>' : "") + '</div>' +
+      '<div class="card__body"><div class="card__top">' + (w.solo ? '<span class="card__solo">SOLO</span>' : "") + '<span class="cap">' + L(w.kind) + '</span>' + (w.status ? '<span class="status">' + L(w.status) + '</span>' : "") + '</div>' +
       '<h3>' + L(w.title) + '</h3>' +
       (function () { var r = ''; if (w.role) r += '<div><dt>Role</dt><dd>' + L(w.role) + '</dd></div>'; if (w.tools && w.tools.length) r += '<div><dt>Tools</dt><dd class="chips">' + w.tools.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</dd></div>'; if (w.system) r += '<div><dt>System</dt><dd>' + L(w.system) + '</dd></div>'; return r ? '<dl class="meta">' + r + '</dl>' : ''; })() +
       '<div class="card__pr"><p><span>PROBLEM</span>' + L(w.problem) + '</p><p><span>RESOLUTION</span>' + L(w.resolution) + '</p></div>' +
