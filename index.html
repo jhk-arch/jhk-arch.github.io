@@ -1135,7 +1135,9 @@ showPrize(0);
 
 /* motion: ticker + reveal */
 (function () {
-  var items = PRIZES.slice(0, 8).map(function (p) { return p[1] + " \u00b7 " + p[2]; });
+  var TICK_SKIP = ["고생했다 (쇼츠)", "Ai를 통한 소담마을"];   // 2026-12-11: moving label only (awards board keeps them)
+  var TICK_FIRST = ["아띠지기"];   // 2026-12-11: competition grand prize moved up to lead the moving label
+  var items = PRIZES.filter(function (p) { return TICK_SKIP.indexOf(p[2]) < 0; }).sort(function (a, b) { return (TICK_FIRST.indexOf(a[2]) < 0) - (TICK_FIRST.indexOf(b[2]) < 0); }).slice(0, 8).map(function (p) { return p[1] + " \u00b7 " + p[2]; });
   var t = document.getElementById("tickerIn");
   if (t) t.innerHTML = items.concat(items).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
   if (reduce || !("IntersectionObserver" in window)) return;
