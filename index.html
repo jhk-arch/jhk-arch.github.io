@@ -785,7 +785,8 @@ var CONTACT = {
 };
 
 function T(en, ko) { return { en: en, ko: ko }; }
-function I(name, w, h, en, ko) { return { src: "img/" + name + ".jpg", w: w, h: h, label: T(en, ko || en) }; }
+var IMG_V = { "modular-d-": "20261211", "modular-panel": "20261211" };   // cache-bust: drawings replaced under the same file names (2026-12-11)
+function I(name, w, h, en, ko) { var v = ""; for (var p in IMG_V) if (name.indexOf(p) === 0) v = "?v=" + IMG_V[p]; return { src: "img/" + name + ".jpg" + v, w: w, h: h, label: T(en, ko || en) }; }
 
 var WORKS = [
   { id: "museum", solo: true, featured: true, cats: ["exhibition"], status: null,
@@ -1039,7 +1040,7 @@ $$("[data-pdf]").forEach(function (b) { b.addEventListener("click", function () 
 
 /* ---- selected cards ---- */
 var CROP = {};
-["jincheon-panel","walk-panel","goryeoin-poster","neoul-p1","paran-slides","atti-v2","symb-p1","bit-model","bench-panel","roca-panel","sodam-cover","modular-terrace"].forEach(function (n) { CROP["img/" + n + ".jpg"] = "img/crop-" + n + ".jpg"; }); CROP["img/modular-panel.jpg"] = "img/crop-modular-terrace.jpg";
+["jincheon-panel","walk-panel","goryeoin-poster","neoul-p1","paran-slides","atti-v2","symb-p1","bit-model","bench-panel","roca-panel","sodam-cover","modular-terrace"].forEach(function (n) { CROP["img/" + n + ".jpg"] = "img/crop-" + n + ".jpg"; }); CROP["img/modular-panel.jpg"] = CROP["img/modular-panel.jpg?v=20261211"] = "img/crop-modular-terrace.jpg";
 function slotHtml(title, field) {
   return '<div class="slotbox"><b>' + esc(title) + '</b><span class="mono">' + esc(field) + '</span></div>';
 }
