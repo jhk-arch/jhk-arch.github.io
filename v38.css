@@ -265,3 +265,37 @@ html[data-lang="ko"] .rtable .ttl { line-height: 1.5; }
 .card__img { aspect-ratio: 3 / 2; border: 0; background: #F4F3F0; }
 .card__pr p span { color: inherit; }
 .card__pr p > span:first-child { color: var(--ink); }
+
+/* v39 · Spanish and German */
+html:not([data-lang="es"]) .i18n[lang="es"], html:not([data-lang="de"]) .i18n[lang="de"],
+html[data-lang="es"] .i18n:not([lang="es"]), html[data-lang="de"] .i18n:not([lang="de"]) { display: none !important; }
+html[data-lang="de"] h1, html[data-lang="de"] h2, html[data-lang="de"] h3, html[data-lang="de"] .arow .t, html[data-lang="de"] .rtable .ttl,
+html[data-lang="es"] h1, html[data-lang="es"] h2, html[data-lang="es"] h3 { hyphens: auto; overflow-wrap: break-word; }
+.lang { gap: var(--s-2); }
+@media (max-width: 820px) { .bar__act { gap: var(--s-3); } .lang { gap: 2px; } }
+
+/* v39 · red planes: award act, contact block, primary action */
+:root { --red-tint: #F8D6D2; --red-line: #D4544B; }
+.board-act [data-sc-stage] { background: var(--red-d); color: #fff; }
+.board-act__title .n, .board-act__title p, .board__org { color: var(--red-tint); }
+.flap span, .flap--prize span { color: #fff; }
+.flap--prize span { font-weight: 700; }
+.flap--year span { color: var(--red-tint); }
+.board__foot { border-top-color: var(--red-line); }
+.board__open, .board__open:hover { color: #fff; }
+.plist button { color: var(--red-tint); border-bottom-color: var(--red-line); }
+.plist button:hover, .plist .is-on, .plist .is-on .y, .plist .is-on b { color: #fff; }
+.plist .is-on { border-bottom-color: #fff; }
+.plist .is-on b { font-weight: 700; }
+.board-act :focus-visible { outline-color: #fff; }
+@media (max-width: 900px) { .board-nav { color: var(--red-tint); } .board-nav button { color: #fff; } }
+.contact { background: var(--red-d); border-top: 0; padding: var(--s-5) var(--s-6); }
+.contact .btn, .contact .btn:hover { color: #fff; border-bottom-color: var(--red-line); }
+.contact .btn:hover { text-decoration: underline; }
+.contact__mail { color: var(--red-tint); border-bottom: 0; }
+.contact .btn:last-child { border-bottom: 0; }
+.contact :focus-visible { outline-color: #fff; }
+.hero__cta .btn--red, .hero__cta .btn--red:hover { background: var(--red-d); color: #fff; padding: var(--s-3) var(--s-5); text-decoration: none; }
+.hero__cta .btn--red:hover { background: var(--red); }
+.hero__cta { align-items: center; }
+.filters button[aria-pressed="true"], .lang button[aria-pressed="true"] { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
