@@ -299,3 +299,55 @@ html[data-lang="es"] h1, html[data-lang="es"] h2, html[data-lang="es"] h3 { hyph
 .hero__cta .btn--red:hover { background: var(--red); }
 .hero__cta { align-items: center; }
 .filters button[aria-pressed="true"], .lang button[aria-pressed="true"] { text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+/* v40 · red accents in the spirit of the earlier site, on open white */
+/* header: the three-colour hairline returns */
+.stripes { display: grid; grid-template-rows: 2px 2px 2px; }
+.bar__in { height: calc(var(--bar-h) - 6px); }
+/* hero: the concentric arcs return, kept clear of the text */
+.hero__arcs { display: block; right: -5vmin; bottom: -5vmin; width: min(60vh, 32vw); }
+.hero__in { padding-bottom: var(--s-10); }
+.badge { display: flex; align-items: baseline; gap: var(--s-3); }
+.badge::before { display: block; content: ""; flex: none; width: 6px; height: 6px; background: var(--red); margin: 0; transform: translateY(-1px); }
+@media (max-width: 900px) {
+  .hero__arcs { width: 46vw; right: -8vw; bottom: -8vw; }
+  .hero__in { padding-bottom: calc(40vw + var(--s-6)); }
+}
+/* awards: back on white; red carries the prize and the live row */
+.board-act [data-sc-stage] { background: #fff; color: var(--ink); }
+.board-act__title .n { color: var(--red); }
+.board-act__title p, .board__org { color: var(--ink-2); }
+.flap span { color: var(--ink); }
+.flap--year span { color: var(--ink-2); }
+.flap--prize span { color: var(--red-d); font-weight: 700; }
+.board__foot { border-top-color: var(--line); }
+.board__open { color: var(--ink); }
+.board__open:hover { color: var(--red-d); }
+.plist button { color: var(--ink-2); border-bottom-color: var(--line); }
+.plist button:hover, .plist .is-on, .plist .is-on .y { color: var(--ink); }
+.plist .is-on { border-bottom-color: var(--red); box-shadow: inset 0 -1px 0 var(--red); }
+.plist .is-on b { color: var(--red-d); }
+.board-act :focus-visible, .contact :focus-visible { outline-color: var(--red); }
+@media (max-width: 900px) { .board-nav { color: var(--ink-2); } .board-nav button { color: var(--ink); } }
+/* contact: ruled rows again, the PDF row in red */
+.contact { background: none; padding: 0; border-top: 1px solid var(--line); }
+.contact .btn { color: var(--ink); border-bottom: 1px solid var(--line); }
+.contact .btn:hover { color: var(--red-d); text-decoration: none; }
+.contact .btn:last-child { border-bottom: 1px solid var(--line); color: var(--red-d); }
+.contact__mail { color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.cv h2::after, .sec__head h2::after { content: ""; display: block; width: 40px; height: 3px; background: var(--red); margin-top: var(--s-4); }
+
+/* v40 · feedback sheet: small text Medium or heavier, the upper line of small pairs in colour, card marks */
+.meta dd, .card__pr p, .rtable td, .rtable .ttl small, .capgrid .note, .cert small, .arow .t small, .plist button, .board__org,
+.colophon, .cvlist dd small, .road span, .archive__head p, .certs__head p, .fig figcaption, .pdfopt small, .step__label p { font-weight: 500; }
+.summary dt, .meta dt, .csmeta dt, .capgrid h3, .cvlist dt { color: var(--red-d); }
+.card__solo { background: var(--red-d); color: #fff; padding: 0 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; margin-right: var(--s-2); display: inline-block; line-height: 1.7; }
+.card__solo::after { content: none; }
+.card__pr p > span:first-child { color: var(--red-d); font-weight: 700; }
+.card__open > span:last-child { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--red); border-radius: 50%; color: var(--red); line-height: 1; }
+.card:hover .card__open > span:last-child { background: var(--red); color: #fff; }
+.card__open { align-items: center; gap: var(--s-3); }
+/* underlined text gets room below the line */
+.btn, .board__open, .sheet__close, .card__open > span:first-child { text-underline-offset: .4em; padding-bottom: .2em; }
+.hero__cta .btn--red { padding-bottom: var(--s-3); }
+.archive__head h3, .certs__head h3 { line-height: 1.25; }
