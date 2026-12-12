@@ -494,6 +494,7 @@ p, li, dd { text-wrap: pretty; }
 .cert { border: 0; border-left: 4px solid var(--red); background: none; padding-block: 2px; }
 .cert--g { border-left-color: var(--ink); }
 </style>
+<link rel="stylesheet" href="v38.css">
 
 <span data-sc-progress></span>
 
@@ -522,10 +523,10 @@ p, li, dd { text-wrap: pretty; }
 <main id="top">
 
   <!-- 00 · HERO (pin, greet). Planes: drawing grid (back), red arcs (mid, parallax), type (front). -->
-  <section class="hero" data-sc-act="flow" data-sc-drift="#F8F7F4">
+  <section class="hero" data-sc-act="flow" data-sc-drift="#FFFFFF">
     <div>
       <div class="hero__grid" aria-hidden="true"></div>
-      <div class="hero__arcs" data-sc-parallax="-1.4" aria-hidden="true">
+      <div class="hero__arcs" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="xMaxYMax meet">
           <circle cx="100" cy="100" r="92" fill="none" stroke="#f3ad47" stroke-width="7"/>
           <circle cx="100" cy="100" r="80" fill="none" stroke="#cc2a1e" stroke-width="7"/>
@@ -564,9 +565,9 @@ p, li, dd { text-wrap: pretty; }
   <!-- 01 · SELECTED WORKS (flow) -->
   <div class="ticker" aria-hidden="true"><div class="ticker__in" id="tickerIn"></div></div>
 
-  <section id="works" class="sec" data-sc-act="flow" data-sc-drift="#F8F7F4">
+  <section id="works" class="sec" data-sc-act="flow" data-sc-drift="#FFFFFF">
     <div class="wrap">
-      <div class="sec__head" data-sc-in>
+      <div class="sec__head">
         <h2>Selected Works</h2>
         <p><span class="i18n" lang="en">Each card shows role, tools and system first. Open a card for the four-step case study.</span><span class="i18n" lang="ko">카드마다 역할·툴·시스템을 먼저 표기했습니다. 카드를 열면 4단계 상세가 나옵니다.</span></p>
       </div>
@@ -589,9 +590,9 @@ p, li, dd { text-wrap: pretty; }
   </section>
 
   <!-- 02 · RESEARCH (flow table) -->
-  <section id="research" class="sec" data-sc-act="flow" data-sc-drift="#F8F7F4" style="padding-bottom: var(--s-9)">
+  <section id="research" class="sec" data-sc-act="flow" data-sc-drift="#FFFFFF" style="padding-bottom: var(--s-9)">
     <div class="wrap">
-      <div class="sec__head" data-sc-in>
+      <div class="sec__head">
         <h2>Research &amp; Academic Archive</h2>
         <p><span class="i18n" lang="en">Titles and stages only. Data and drawings of unpublished work stay private until presentation.</span><span class="i18n" lang="ko">제목과 진행 단계만 공개합니다. 발표 전 연구의 데이터·도면은 비공개입니다.</span></p>
       </div>
@@ -648,7 +649,7 @@ p, li, dd { text-wrap: pretty; }
   </section>
 
   <!-- 02b · AWARD BOARD (pin, peak, signature: Fallblatt) -->
-  <section id="awards" class="board-act" data-sc-act="pin" data-sc-span="5.6" data-sc-drift="#1A1A1A">
+  <section id="awards" class="board-act" data-sc-act="pin" data-sc-span="5.6" data-sc-drift="#FFFFFF">
     <div data-sc-stage>
       <div class="wrap board-act__in">
         <div>
@@ -671,9 +672,9 @@ p, li, dd { text-wrap: pretty; }
   </section>
 
   <!-- 03 · CAPABILITIES (flow) -->
-  <section id="capabilities" class="sec" data-sc-act="flow" data-sc-drift="#F8F7F4">
+  <section id="capabilities" class="sec" data-sc-act="flow" data-sc-drift="#FFFFFF">
     <div class="wrap">
-      <div class="sec__head" data-sc-reveal="right" data-sc-reveal-at="0.02 0.22">
+      <div class="sec__head">
         <h2>Technical Capabilities</h2>
         <p><span class="i18n" lang="en">Primary stack first. Licences below are the evidence.</span><span class="i18n" lang="ko">주력 툴을 먼저, 아래 자격증이 근거입니다.</span></p>
       </div>
@@ -694,27 +695,27 @@ p, li, dd { text-wrap: pretty; }
 
       <div class="certs">
         <div class="certs__head"><h3><span class="i18n" lang="en">Licences &amp; Certificates</span><span class="i18n" lang="ko">자격증</span> · 12</h3><p><span class="i18n" lang="en">Red: national technical qualifications (HRD Korea). Black: graphics and software.</span><span class="i18n" lang="ko">빨강: 국가기술자격(한국산업인력공단). 검정: 그래픽·소프트웨어.</span></p></div>
-        <ul class="cgrid" data-sc-stagger="40">
-          <li class="cert" data-sc-in><b>전산응용건축제도기능사</b><small>Computer-Aided Architectural Drafting</small></li>
-          <li class="cert" data-sc-in><b>전산응용토목제도기능사</b><small>Computer-Aided Civil Drafting</small></li>
-          <li class="cert" data-sc-in><b>실내건축기능사</b><small>Interior Architecture</small></li>
-          <li class="cert" data-sc-in><b>3D프린터운용기능사</b><small>3D Printer Operation</small></li>
-          <li class="cert" data-sc-in><b>건축도장기능사</b><small>Architectural Painting</small></li>
-          <li class="cert" data-sc-in><b>지도제작기능사</b><small>Map Making</small></li>
-          <li class="cert cert--g" data-sc-in><b>GTQ 1급 · 2급</b><small>Photoshop (KPC)</small></li>
-          <li class="cert cert--g" data-sc-in><b>GTQi 1급 · 2급</b><small>Illustrator (KPC)</small></li>
-          <li class="cert cert--g" data-sc-in><b>스케치업 국제전문가</b><small>SketchUp International Expert</small></li>
-          <li class="cert cert--g" data-sc-in><b>Adobe Premiere Pro (ACP)</b><small>Adobe Certified Professional</small></li>
+        <ul class="cgrid">
+          <li class="cert"><b>전산응용건축제도기능사</b><small>Computer-Aided Architectural Drafting</small></li>
+          <li class="cert"><b>전산응용토목제도기능사</b><small>Computer-Aided Civil Drafting</small></li>
+          <li class="cert"><b>실내건축기능사</b><small>Interior Architecture</small></li>
+          <li class="cert"><b>3D프린터운용기능사</b><small>3D Printer Operation</small></li>
+          <li class="cert"><b>건축도장기능사</b><small>Architectural Painting</small></li>
+          <li class="cert"><b>지도제작기능사</b><small>Map Making</small></li>
+          <li class="cert cert--g"><b>GTQ 1급 · 2급</b><small>Photoshop (KPC)</small></li>
+          <li class="cert cert--g"><b>GTQi 1급 · 2급</b><small>Illustrator (KPC)</small></li>
+          <li class="cert cert--g"><b>스케치업 국제전문가</b><small>SketchUp International Expert</small></li>
+          <li class="cert cert--g"><b>Adobe Premiere Pro (ACP)</b><small>Adobe Certified Professional</small></li>
         </ul>
       </div>
     </div>
   </section>
 
   <!-- 04 · CV & CONTACT (pin, holds to the end) -->
-  <section id="cv" class="cv" data-sc-act="flow" data-sc-drift="#F8F7F4">
+  <section id="cv" class="cv" data-sc-act="flow" data-sc-drift="#FFFFFF">
     <div>
       <div class="wrap cv__in">
-        <div data-sc-in>
+        <div>
           <h2>CV</h2>
           <dl class="cvlist">
             <div><dt class="cap">Education</dt><dd>Sun Moon University, Department of Architecture<small><span class="i18n" lang="en">B.Arch (5-Year Program) · expected graduation Dec 2027 · plan to enter the Graduate School of Arts and Culture in 2028</span><span class="i18n" lang="ko">5년제 건축학 학사 · 2027년 12월 졸업 예정 · 2028년 예술문화대학원 진학 예정</span></small></dd></div>
@@ -728,7 +729,7 @@ p, li, dd { text-wrap: pretty; }
             <div><b>2028</b><span class="i18n" lang="en">Plan: enter the Graduate School of Arts and Culture</span><span class="i18n" lang="ko">예술문화대학원 진학 예정</span></div>
           </div>
         </div>
-        <div class="contact" data-sc-in>
+        <div class="contact">
           
           <a class="btn" data-linkedin href="#" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
           <button class="btn" type="button" data-copy-email><span class="i18n" lang="en">Copy email</span><span class="i18n" lang="ko">이메일 복사</span> <span aria-hidden="true">⧉</span></button>
@@ -1041,6 +1042,7 @@ $$("[data-pdf]").forEach(function (b) { b.addEventListener("click", function () 
 /* ---- selected cards ---- */
 var CROP = {};
 ["jincheon-panel","walk-panel","goryeoin-poster","neoul-p1","paran-slides","atti-v2","symb-p1","bit-model","bench-panel","roca-panel","sodam-cover","modular-terrace"].forEach(function (n) { CROP["img/" + n + ".jpg"] = "img/crop-" + n + ".jpg"; }); CROP["img/modular-panel.jpg"] = CROP["img/modular-panel.jpg?v=20261211"] = "img/crop-modular-terrace.jpg";
+var HERO = { museum: "img/hero-museum.jpg", modular: "img/hero-modular.jpg", sodam: "img/hero-sodam.jpg", neoul: "img/hero-neoul.jpg", jincheon: "img/hero-jincheon.jpg", walk: "img/hero-walk.jpg", symbiosis: "img/hero-symbiosis.jpg", bench: "img/hero-bench.jpg", bitnarae: "img/hero-bitnarae.jpg" };
 function slotHtml(title, field) {
   return '<div class="slotbox"><b>' + esc(title) + '</b><span class="mono">' + esc(field) + '</span></div>';
 }
@@ -1049,7 +1051,7 @@ function slotHtml(title, field) {
   WORKS.filter(function (w) { return w.featured; }).forEach(function (w) {
     var img = w.drawings[0] || w.analysisImgs[0];
     html += '<article class="card" data-cats="' + w.cats.join(" ") + '">' +
-      '<div class="card__img">' + (img ? '<img src="' + (CROP[img.src] || img.src) + '" alt="" loading="lazy">' : slotHtml("Image slot", 'WORKS · "' + w.id + '" · drawings[]')) + '</div>' +
+      '<div class="card__img">' + (img ? '<img src="' + (HERO[w.id] || CROP[img.src] || img.src) + '" alt="" loading="lazy">' : slotHtml("Image slot", 'WORKS · "' + w.id + '" · drawings[]')) + '</div>' +
       '<div class="card__body"><div class="card__top">' + (w.solo ? '<span class="card__solo">SOLO</span>' : "") + '<span class="cap">' + L(w.kind) + '</span>' + (w.status ? '<span class="status">' + L(w.status) + '</span>' : "") + '</div>' +
       '<h3>' + L(w.title) + '</h3>' +
       (function () { var r = ''; if (w.role) r += '<div><dt>Role</dt><dd>' + L(w.role) + '</dd></div>'; if (w.tools && w.tools.length) r += '<div><dt>Tools</dt><dd class="chips">' + w.tools.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join("") + '</dd></div>'; if (w.system) r += '<div><dt>System</dt><dd>' + L(w.system) + '</dd></div>'; return r ? '<dl class="meta">' + r + '</dl>' : ''; })() +
@@ -1062,7 +1064,7 @@ function slotHtml(title, field) {
 
   var arch = WORKS.filter(function (w) { return !w.featured; }), h2 = "";
   arch.forEach(function (w) {
-    var th = w.thumb ? '<img src="' + (CROP["img/" + w.thumb + ".jpg"] || ("img/" + w.thumb + ".jpg")) + '" alt="" loading="lazy">' : '<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 64%27%3E%3Crect width=%27100%27 height=%2764%27 fill=%27%23cc2a1e%27/%3E%3Cpath d=%27M42 20 L62 32 L42 44Z%27 fill=%27%23F8F7F4%27/%3E%3C/svg%3E">';
+    var th = w.thumb ? '<img src="' + (HERO[w.id] || CROP["img/" + w.thumb + ".jpg"] || ("img/" + w.thumb + ".jpg")) + '" alt="" loading="lazy">' : '<img alt="" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 64%27%3E%3Crect width=%27100%27 height=%2764%27 fill=%27%23cc2a1e%27/%3E%3Cpath d=%27M42 20 L62 32 L42 44Z%27 fill=%27%23F8F7F4%27/%3E%3C/svg%3E">';
     h2 += '<li data-cats="' + w.cats.join(" ") + '"><button class="arow" type="button" data-open="' + w.id + '">' + th +
       '<span class="y">' + L(w.year) + '</span><span class="t">' + L(w.title) + '<small>' + L(w.kind) + '</small></span>' +
       '<span class="p">' + L(w.prize) + '</span><span class="s">' + L(w.resolution) + '</span><span class="go" aria-hidden="true">→</span></button></li>';
