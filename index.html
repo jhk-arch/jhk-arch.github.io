@@ -1137,7 +1137,7 @@ showPrize(0);
 /* motion: ticker + reveal */
 (function () {
   var TICK_SKIP = ["고생했다 (쇼츠)", "Ai를 통한 소담마을"];   // 2026-12-11: moving label only (awards board keeps them)
-  var items = PRIZES.filter(function (p) { return TICK_SKIP.indexOf(p[2]) < 0; }).slice(0, 8).map(function (p) { return p[1] + " \u00b7 " + p[2]; });
+  var items = PRIZES.filter(function (p) { return TICK_SKIP.indexOf(p[2]) < 0; }).slice(0, 8).map(function (p) { return p[1] + " \u00b7 " + p[2].replace(", \uc81c 1\uc800\uc790", ""); });
   var t = document.getElementById("tickerIn");
   if (t) t.innerHTML = items.concat(items).map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
   if (reduce || !("IntersectionObserver" in window)) return;
