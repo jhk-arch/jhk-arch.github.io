@@ -982,6 +982,8 @@ var WORKS = [
     links: [[T("Watch 06_Gosaenghaetda (YouTube)", "06_고생했다 영상 보기 (YouTube)"), "https://youtu.be/mw0TSb-wNgc"]] }
 ];
 
+var PRIZES_T = {"en": [["Excellence Award", "Commercial Vacancy in Old Downtowns by City Size and Upper-Floor Conversion (paper, first author)", "Architectural Institute of Korea, Daejeon-Sejong-Chungnam Branch"], ["Excellence Award (school)", "Sodam Village, Where Diverse Cultures Flow", "Sun Moon University, Architecture"], ["Excellence Award (Jincheon RISE Director's Prize)", "Lives of Different Hours, Seeping In", "2026 Saenggeo Jincheon Architecture Design Camp"], ["Excellence Award", "Gosaenghaetda (short film)", "RUCAS"], ["Commendation (regional co-prosperity)", "Pedestrian Environment and Safety Proposal", "ca:+su QGIS & AI Workshop"], ["Excellent Paper Presentation Award", "Koryoin Housing Environment Study (paper, first author)", "Korean Housing Association"], ["Encouragement Award", "Sodam Village through AI", "Architectural Institute of Korea, Daejeon-Sejong-Chungnam Branch"], ["Excellence Award (school)", "Neoul Elementary School", "Sun Moon University, Architecture (26th Sun Moon Architecture Exhibition)"], ["Selected", "Paran (pavilion)", "Sangsang Univ. · 2024 Sangsang Blue Pavilion"], ["Grand Prize", "Attijigi", "Architectural Institute of Korea, Daejeon-Sejong-Chungnam Branch"], ["Excellence Award (school)", "Symbiosis", "Sun Moon University, Architecture"], ["Commendation", "Technical Training Institute, Architectural Information Design", "HRD Korea"], ["Grand Prize (President's Award)", "Bitnarae", "Dongshin University · Fourth Industrial Revolution Leading University Project"], ["Special Award", "Safety Bench · Shelter", "Creative Safety Education and Culture Institute"]], "es": [["Premio a la Excelencia", "Locales vacíos en centros históricos según el tamaño de la ciudad y conversión de plantas superiores (artículo, primera autora)", "Instituto de Arquitectura de Corea, sección Daejeon-Sejong-Chungnam"], ["Premio a la Excelencia (escuela)", "La aldea Sodam, donde fluyen culturas diversas", "Universidad Sun Moon, Arquitectura"], ["Premio a la Excelencia (Premio del Director de Jincheon RISE)", "Vidas de horas distintas que se van filtrando", "Campamento de Diseño Arquitectónico Saenggeo Jincheon 2026"], ["Premio a la Excelencia", "Gosaenghaetda (cortometraje)", "RUCAS"], ["Mención (cooperación regional)", "Propuesta de entorno peatonal y seguridad", "Taller ca:+su de QGIS e IA"], ["Premio a la mejor presentación de ponencia", "Estudio del entorno residencial koryoin (artículo, primera autora)", "Asociación Coreana de Vivienda"], ["Premio de Estímulo", "La aldea Sodam a través de la IA", "Instituto de Arquitectura de Corea, sección Daejeon-Sejong-Chungnam"], ["Premio a la Excelencia (escuela)", "Escuela Primaria Neoul", "Universidad Sun Moon, Arquitectura (26.ª Exposición de Arquitectura Sun Moon)"], ["Seleccionado", "Paran (pabellón)", "Sangsang Univ. · Sangsang Blue Pavilion 2024"], ["Gran Premio", "Attijigi", "Instituto de Arquitectura de Corea, sección Daejeon-Sejong-Chungnam"], ["Premio a la Excelencia (escuela)", "Symbiosis", "Universidad Sun Moon, Arquitectura"], ["Mención", "Instituto de Formación Técnica, Diseño de Información Arquitectónica", "HRD Korea"], ["Gran Premio (Premio del Rector)", "Bitnarae", "Universidad Dongshin · Proyecto de Universidad Líder de la Cuarta Revolución Industrial"], ["Premio Especial", "Banco de seguridad · Refugio", "Instituto de Educación y Cultura de Seguridad Creativa"]], "de": [["Exzellenzpreis", "Gewerbeleerstand in alten Stadtkernen nach Stadtgröße und Umnutzung der Obergeschosse (Beitrag, Erstautorin)", "Architectural Institute of Korea, Sektion Daejeon-Sejong-Chungnam"], ["Exzellenzpreis (Hochschule)", "Das Dorf Sodam, in dem vielfältige Kulturen fließen", "Sun Moon University, Architektur"], ["Exzellenzpreis (Preis des Direktors von Jincheon RISE)", "Leben verschiedener Tageszeiten, die ineinander sickern", "Saenggeo Jincheon Architecture Design Camp 2026"], ["Exzellenzpreis", "Gosaenghaetda (Kurzfilm)", "RUCAS"], ["Belobigung (regionale Zusammenarbeit)", "Vorschlag zu Fußgängerumfeld und Sicherheit", "ca:+su-Workshop QGIS & KI"], ["Preis für hervorragende Beitragspräsentation", "Studie zum Koryoin-Wohnumfeld (Beitrag, Erstautorin)", "Korean Housing Association"], ["Förderpreis", "Das Dorf Sodam durch KI", "Architectural Institute of Korea, Sektion Daejeon-Sejong-Chungnam"], ["Exzellenzpreis (Hochschule)", "Grundschule Neoul", "Sun Moon University, Architektur (26. Sun-Moon-Architekturausstellung)"], ["Ausgewählt", "Paran (Pavillon)", "Sangsang Univ. · Sangsang Blue Pavilion 2024"], ["Großer Preis", "Attijigi", "Architectural Institute of Korea, Sektion Daejeon-Sejong-Chungnam"], ["Exzellenzpreis (Hochschule)", "Symbiosis", "Sun Moon University, Architektur"], ["Belobigung", "Technisches Ausbildungsinstitut, Architektur-Informationsdesign", "HRD Korea"], ["Großer Preis (Preis des Präsidenten)", "Bitnarae", "Dongshin University · Projekt Leituniversität der Vierten Industriellen Revolution"], ["Sonderpreis", "Sicherheitsbank · Unterstand", "Institut für kreative Sicherheitsbildung und -kultur"]]};
+function PL(i, k, ko) { return '<span class="i18n" lang="en" data-tr="1">' + esc(PRIZES_T.en[i][k]) + '</span><span class="i18n" lang="ko">' + esc(ko) + '</span><span class="i18n" lang="de">' + esc(PRIZES_T.de[i][k]) + '</span><span class="i18n" lang="es">' + esc(PRIZES_T.es[i][k]) + '</span>'; }
 var PRIZES = [
   ["2026", "우수상", "도시 규모별 원도심 상가 공실 특성과 상층부 용도전환 방안 (논문, 제 1저자)", "대한건축학회 대전·세종·충남지회 학술대회", "vacancy"],
   ["2026", "교내 우수작품상", "다채로운 문화가 흐르는 소담마을", "선문대학교 건축학전공", "sodam"],
@@ -1012,6 +1014,7 @@ function setLang(l) {
   document.documentElement.lang = ({ ko: "ko", es: "es", de: "de" })[l] || "en";
   $$(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
   try { localStorage.setItem("hkj-lang", l); } catch (e) {}
+  if (typeof cur === "number" && cur >= 0) { var c = cur; cur = -1; showPrize(c); }
 }
 var startLang = "en"; try { startLang = localStorage.getItem("hkj-lang") || "en"; } catch (e) {}
 setLang(startLang);
@@ -1089,17 +1092,18 @@ $$(".filters button").forEach(function (b) {
 (function () {
   var html = "";
   PRIZES.forEach(function (p, i) {
-    html += '<li><button type="button" data-idx="' + i + '"><span class="y">' + (p[0].charAt(0) === "-" ? "n/a" : p[0]) + '</span><span><b>' + esc(p[1]) + '</b><span class="w"> · ' + esc(p[2]) + '</span></span></button></li>';
+    html += '<li><button type="button" data-idx="' + i + '"><span class="y">' + (p[0].charAt(0) === "-" ? "n/a" : p[0]) + '</span><span><b>' + PL(i, 0, p[1]) + '</b><span class="w"> · ' + PL(i, 1, p[2]) + '</span></span></button></li>';
   });
   $("#plist").innerHTML = html;
 })();
 function flapSet(el, text, digits) {
-  el.innerHTML = Array.from(text).map(function (c, i) {
-    return c === " " ? '<span class="sp" aria-hidden="true"> </span>' : '<span data-c="' + esc(c) + '" style="animation-delay:' + (i * 20) + 'ms">' + esc(c) + '</span>';
-  }).join("");
+  var n = 0;
+  el.innerHTML = text.split(" ").map(function (w) {
+    return '<span class="fw">' + Array.from(w).map(function (c) { n++; return '<span data-c="' + esc(c) + '" style="animation-delay:' + (n * 20) + 'ms">' + esc(c) + '</span>'; }).join("") + '</span>';
+  }).join('<span class="sp" aria-hidden="true"> </span>');
   el.setAttribute("aria-label", text);
   if (reduce) return;
-  $$("span:not(.sp)", el).forEach(function (s, i) {
+  $$("span[data-c]", el).forEach(function (s, i) {
     s.classList.add("go");
     var real = s.getAttribute("data-c");
     if (digits && /\d/.test(real)) {
@@ -1110,9 +1114,9 @@ function flapSet(el, text, digits) {
 var cur = -1;
 function showPrize(i) {
   if (i === cur) return; cur = i;
-  var p = PRIZES[i];
-  flapSet($("#fYear"), p[0], true); flapSet($("#fPrize"), p[1]); flapSet($("#fWork"), p[2]);
-  $("#fOrg").textContent = p[3];
+  var p = PRIZES[i], t = (PRIZES_T[document.documentElement.getAttribute("data-lang")] || [])[i] || [p[1], p[2], p[3]];
+  flapSet($("#fYear"), p[0], true); flapSet($("#fPrize"), t[0]); flapSet($("#fWork"), t[1]);
+  $("#fOrg").textContent = t[2];
   $("#awCount").textContent = (i + 1) + " / " + PRIZES.length; $("#awPrev").disabled = i === 0; $("#awNext").disabled = i === PRIZES.length - 1;
   var b = $("#fOpen"); b.hidden = !p[4]; b.setAttribute("data-open", p[4]);
   $$("#plist button").forEach(function (el, k) { el.classList.toggle("is-on", k === i); });
@@ -1308,8 +1312,21 @@ var TR = {"PDF Portfolio": {"es": "Portafolio PDF", "de": "PDF-Portfolio"}, "Cop
       });
     }
   }
-  fill(document);
-  new MutationObserver(function () { fill(document); }).observe(document.body, { childList: true, subtree: true });
+  var UI = {"Works": ["Obras", "Arbeiten"], "Research": ["Investigación", "Forschung"], "Capabilities": ["Competencias", "Kompetenzen"], "Selected Works": ["Obras seleccionadas", "Ausgewählte Arbeiten"], "Research & Academic Archive": ["Archivo académico y de investigación", "Forschungs- und Wissenschaftsarchiv"], "Awards": ["Premios", "Auszeichnungen"], "Technical Capabilities": ["Competencias técnicas", "Technische Kompetenzen"], "All": ["Todo", "Alle"], "Exhibition & Art": ["Exposición y arte", "Ausstellung & Kunst"], "Urban Regeneration": ["Regeneración urbana", "Stadterneuerung"], "Tectonic Housing": ["Vivienda tectónica", "Tektonischer Wohnungsbau"], "Role": ["Función", "Rolle"], "Tools": ["Herramientas", "Werkzeuge"], "System": ["Sistema", "System"], "PROBLEM": ["PROBLEMA", "PROBLEM"], "RESOLUTION": ["SOLUCIÓN", "LÖSUNG"], "Open project": ["Abrir proyecto", "Projekt öffnen"], "Conference Abstract": ["Resumen de congreso", "Konferenz-Abstract"], "Conference PoD": ["PoD de congreso", "Konferenz-PoD"], "Award": ["Premio", "Auszeichnung"], "Workshop Award": ["Premio de taller", "Workshop-Auszeichnung"], "Education": ["Formación académica", "Ausbildung"], "Training": ["Formación técnica", "Weiterbildung"], "Core focus": ["Enfoque principal", "Schwerpunkte"], "Languages": ["Idiomas", "Sprachen"], "3D & Rendering": ["3D y renderizado", "3D & Rendering"], "Graphics & Diagrams": ["Gráficos y diagramas", "Grafik & Diagramme"], "Korean": ["Coreano", "Koreanisch"], "English": ["Inglés", "Englisch"], "German": ["Alemán", "Deutsch"], "Native": ["Nativo", "Muttersprache"], "A1 · in progress": ["A1 · en curso", "A1 · in Arbeit"], "Context": ["Contexto", "Kontext"], "Analysis": ["Análisis", "Analyse"], "Drawings": ["Planos", "Zeichnungen"], "Detail": ["Detalle", "Detail"], "Period": ["Periodo", "Zeitraum"], "Scale / System": ["Escala / Sistema", "Maßstab / System"], "Site": ["Lugar", "Ort"], "Scale": ["Escala", "Maßstab"], "Program": ["Programa", "Programm"], "Date": ["Fecha", "Datum"], "Authors": ["Autores", "Autorinnen und Autoren"], "Conference": ["Congreso", "Konferenz"], "Layers": ["Capas", "Ebenen"], "Fit": ["Ajustar", "Einpassen"], "PDF Portfolio": ["Portafolio PDF", "PDF-Portfolio"], "Open": ["Abrir", "Öffnen"], "Close": ["Cerrar", "Schließen"], "Art & Exhibition Spaces · Old Downtown Regeneration · Tectonic & Modular Housing": ["Espacios de arte y exposición · Regeneración de centros históricos · Vivienda tectónica y modular", "Kunst- und Ausstellungsräume · Erneuerung alter Stadtkerne · Tektonischer und modularer Wohnungsbau"], "Korean (Native) · English (CEFR A2) · German (CEFR A1, in progress)": ["Coreano (nativo) · Inglés (MCER A2) · Alemán (MCER A1, en curso)", "Koreanisch (Muttersprache) · Englisch (GER A2) · Deutsch (GER A1, in Arbeit)"], "Korean (Native) · English A2 · German A1": ["Coreano (nativo) · Inglés A2 · Alemán A1", "Koreanisch (Muttersprache) · Englisch A2 · Deutsch A1"]};
+  function esc2(x) { return String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function labels() {
+    var all = document.body.querySelectorAll("a, h2, h3, button, dt, dd, b, span, p");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.childNodes.length !== 1 || el.firstChild.nodeType !== 3 || el.classList.contains("i18n") || el.hasAttribute("data-c")) continue;
+      var k = el.firstChild.nodeValue.trim(), t = UI[k]; if (!t) continue;
+      el.innerHTML = '<span class="i18n" lang="en" data-tr="1">' + esc2(k) + '</span><span class="i18n" lang="ko">' + esc2(k) + '</span><span class="i18n" lang="de">' + esc2(t[1]) + '</span><span class="i18n" lang="es">' + esc2(t[0]) + '</span>';
+    }
+  }
+  var queued = false;
+  function run() { queued = false; fill(document); labels(); }
+  run();
+  new MutationObserver(function () { if (!queued) { queued = true; requestAnimationFrame(run); } }).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
 <script src="scrollcraft.js"></script>

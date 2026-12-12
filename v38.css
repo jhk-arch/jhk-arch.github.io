@@ -351,3 +351,15 @@ html[data-lang="es"] h1, html[data-lang="es"] h2, html[data-lang="es"] h3 { hyph
 .btn, .board__open, .sheet__close, .card__open > span:first-child { text-underline-offset: .4em; padding-bottom: .2em; }
 .hero__cta .btn--red { padding-bottom: var(--s-3); }
 .archive__head h3, .certs__head h3 { line-height: 1.25; }
+
+/* v41 · award flaps wrap by word */
+.flap .fw { display: inline-flex; flex-wrap: nowrap; padding: 0; min-width: 0; height: auto; background: none; animation: none; }
+.flap .fw::after { display: none; }
+html[data-lang="en"] #fWork span[data-c], html[data-lang="es"] #fWork span[data-c], html[data-lang="de"] #fWork span[data-c] { font-size: var(--t-32); line-height: 1.3; }
+html[data-lang="en"] #fWork, html[data-lang="es"] #fWork, html[data-lang="de"] #fWork { min-height: calc(2rem * 1.3 * 4); }
+@media (max-width: 900px) {
+  html[data-lang="en"] #fWork span[data-c], html[data-lang="es"] #fWork span[data-c], html[data-lang="de"] #fWork span[data-c] { font-size: 1.375rem; }
+  html[data-lang="en"] #fWork, html[data-lang="es"] #fWork, html[data-lang="de"] #fWork { min-height: calc(1.375rem * 1.3 * 5); }
+}
+.flap span.sp { display: none; }
+.flap .fw { margin-right: .28em; }
