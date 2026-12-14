@@ -363,3 +363,6 @@ html[data-lang="en"] #fWork, html[data-lang="es"] #fWork, html[data-lang="de"] #
 }
 .flap span.sp { display: none; }
 .flap .fw { margin-right: .28em; }
+
+/* v42 · PDF dialog: hide options without a file */
+.pdfopt[hidden] { display: none; }
