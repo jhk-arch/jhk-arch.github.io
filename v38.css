@@ -413,3 +413,13 @@ a.pdfopt--main:hover .pdfopt__go { background: var(--red); color: #fff; }
   a.pdfopt { grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--s-3); padding: var(--s-4) 0; }
   .pdfopt__t b { font-size: var(--t-16); }
 }
+
+/* v44 · hero: the two actions sit directly under the introduction, inside the first screen */
+.hero__in { padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 120px); }
+.hero__cta { margin-top: var(--s-6); }
+.hero .badges { margin-top: var(--s-8); }
+@media (max-width: 700px) {
+  .hero__in { padding-top: calc(var(--bar-h) + env(safe-area-inset-top, 0px) + 56px); }
+  .hero__cta { margin-top: var(--s-5); }
+  .hero .badges { margin-top: var(--s-7); }
+}
