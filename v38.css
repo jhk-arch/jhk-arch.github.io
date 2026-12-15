@@ -366,3 +366,30 @@ html[data-lang="en"] #fWork, html[data-lang="es"] #fWork, html[data-lang="de"] #
 
 /* v42 · PDF dialog: hide options without a file */
 .pdfopt[hidden] { display: none; }
+
+/* v43 · typographic close: the page ends on the name, set to the full measure */
+.endcap { margin-top: var(--s-9); padding-top: var(--s-4); border-top: 1px solid var(--ink); }
+.endcap__top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4) var(--s-6); flex-wrap: wrap; font-family: var(--f-mono); font-size: var(--t-12); color: var(--ink-2); }
+.endcap__top a { color: var(--ink); text-decoration: none; padding-block: var(--s-2); }
+.endcap__top a:hover { color: var(--red-d); }
+.endcap__mark { display: block; width: 100%; height: auto; margin-top: var(--s-8); margin-bottom: var(--s-6); overflow: visible; }
+.endcap__mark text { font-family: var(--f-head); font-weight: 700; font-stretch: 112%; fill: var(--ink); }
+@media (max-width: 600px) { .endcap { margin-top: var(--s-8); } .endcap__top > :last-child { flex-basis: 100%; } .endcap__mark { margin-top: var(--s-5); margin-bottom: var(--s-5); } }
+
+/* v43 · PDF sheet: each edition is one large target with a page preview */
+.pdfmodal { width: min(40rem, calc(100% - 32px)); max-width: none; }
+.pdfmodal__in { gap: 0; padding: var(--s-6); }
+.pdfmodal__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-bottom: var(--s-4); border-bottom: 1px solid var(--ink); }
+.pdfmodal__x { font: inherit; font-size: var(--t-14); color: var(--ink-2); background: none; border: 0; padding: 12px 0 12px var(--s-4); cursor: pointer; }
+.pdfmodal__x:focus-visible, a.pdfopt:focus-visible { outline-offset: 2px; }
+.pdfmodal__x:hover { color: var(--ink); }
+a.pdfopt { grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: var(--s-5); align-items: center; padding: var(--s-5) 0; color: var(--ink); text-decoration: none; }
+a.pdfopt img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.pdfopt__t b { font-size: var(--t-20); font-weight: 500; line-height: 1.3; }
+.pdfopt__t small { display: block; margin-top: var(--s-1); font-family: var(--f-mono); font-size: var(--t-12); }
+.pdfopt__go { font-size: var(--t-14); font-weight: 500; white-space: nowrap; padding: 10px 14px; border: 1px solid var(--ink); }
+.pdfopt--main .pdfopt__go { background: var(--red); border-color: var(--red); color: var(--paper); font-weight: 700; }
+a.pdfopt:hover .pdfopt__go { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+a.pdfopt--main:hover .pdfopt__go { background: var(--red-d); border-color: var(--red-d); }
+#pdfNote:empty { display: none; }
+@media (max-width: 520px) { a.pdfopt { grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s-4); } .pdfopt__go { grid-column: 1 / -1; text-align: center; } }
