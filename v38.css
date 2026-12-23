@@ -423,3 +423,48 @@ a.pdfopt--main:hover .pdfopt__go { background: var(--red); color: #fff; }
   .hero__cta { margin-top: var(--s-5); }
   .hero .badges { margin-top: var(--s-7); }
 }
+
+/* v45 · field notes: one photo strip per visit, then date, name and the one-line verdict */
+.trips { display: grid; gap: var(--s-9); }
+.trip { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.trip > img { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 1494 / 472; object-fit: cover; }
+.trip__t { grid-column: 1 / 6; display: grid; gap: var(--s-1); align-content: start; }
+.trip__d { font-size: var(--t-14); font-weight: 500; color: var(--ink-2); }
+.trip__t b { font-family: var(--f-head); font-weight: 500; font-size: var(--t-32); line-height: 1.3; letter-spacing: -0.015em; }
+.trip__r { grid-column: 6 / 13; display: grid; gap: var(--s-4); justify-items: start; }
+.trip__l { font-size: var(--t-20); line-height: 1.6; max-width: 34em; text-wrap: pretty; }
+.trip__go { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.trip:hover b, .trip:hover .trip__go { color: var(--red-d); }
+.trip b, .trip__l, .fnote h2, .fnote h3, .fnote p, .fnote dd { word-break: keep-all; overflow-wrap: anywhere; }
+.fnote { padding-block: var(--s-7) var(--s-10); }
+.fnote__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: end; }
+.fnote__head .trip__d { grid-column: 1 / -1; }
+.fnote__head h2 { grid-column: 1 / 6; font-family: var(--f-head); font-weight: 500; font-size: var(--t-48); line-height: 1.2; letter-spacing: -0.02em; margin-top: var(--s-2); }
+.fnote__facts { grid-column: 6 / 13; }
+.fnote__facts div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--s-4); font-size: var(--t-14); line-height: 1.75; }
+.fnote__facts dt { color: var(--ink-2); font-weight: 500; }
+.fnote figure img { display: block; width: 100%; height: auto; }
+.fnote__cover { margin-top: var(--s-6); }
+.fnote__q { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); margin-top: var(--s-8); }
+.fnote__q h3 { grid-column: 1 / 6; font-family: var(--f-head); font-weight: 500; font-size: var(--t-20); line-height: 1.5; }
+.fnote__q > div { grid-column: 6 / 13; display: grid; gap: var(--s-3); max-width: 38em; }
+.fnote__q p { line-height: 1.8; text-wrap: pretty; }
+.fnote__q .fnote__line { font-size: var(--t-25); line-height: 1.5; font-weight: 500; margin-bottom: var(--s-2); }
+.fnote__q .is-wide { grid-column: 1 / -1; }
+.fnote__q .is-tall { grid-column: 6 / 10; }
+@media (max-width: 900px) {
+  .trips { gap: var(--s-8); }
+  .trip { gap: var(--s-4); }
+  .trip > img { aspect-ratio: 3 / 2; object-position: 72% center; }
+  .trip__t, .trip__r, .fnote__head h2, .fnote__facts, .fnote__q h3, .fnote__q > div { grid-column: 1 / -1; }
+  .trip__l { font-size: var(--t-16); }
+  .fnote__head h2 { font-size: var(--t-32); }
+  .fnote__facts { margin-top: var(--s-4); }
+  .fnote__facts div { grid-template-columns: 5rem minmax(0, 1fr); }
+  .fnote__q { gap: var(--s-3); margin-top: var(--s-7); }
+  .fnote__q .fnote__line { font-size: var(--t-20); }
+  .fnote__q figure { margin-top: var(--s-3); }
+  .fnote__q .is-tall { grid-column: 1 / 10; }
+}
+.bar nav a { white-space: nowrap; }
+@media (max-width: 700px) { .bar nav { gap: var(--s-3); } .fnote__cover img, .fnote__q .is-wide img { aspect-ratio: 3 / 2; object-fit: cover; object-position: 72% center; } }
